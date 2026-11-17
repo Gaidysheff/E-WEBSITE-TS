@@ -1,5 +1,5 @@
 from modeltranslation.translator import register, TranslationOptions
-from .models import Product, Category, Color, Review, DeliveryOption, CustomerAddress
+from .models import Product, Category, Color, Brand, Review, DeliveryOption, CustomerAddress
 
 
 @register(Product)
@@ -15,6 +15,10 @@ class CategoryTranslationOptions(TranslationOptions):
 
 @register(Color)
 class ColorTranslationOptions(TranslationOptions):
+    fields = ("name",)
+
+@register(Brand)
+class BrandTranslationOptions(TranslationOptions):
     fields = ("name",)
 
 

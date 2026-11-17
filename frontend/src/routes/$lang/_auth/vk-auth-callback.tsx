@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Spinner } from "@/components/ui/spinner";
 import { publicApi } from "@/api/api.ts";
 import { toast } from "react-toastify";
+import { useI18nContext } from "@/i18n/i18n-react";
 import { useUser } from "@/store/UserContext";
 
 export const Route = createFileRoute("/$lang/_auth/vk-auth-callback")({
@@ -18,6 +19,8 @@ export const Route = createFileRoute("/$lang/_auth/vk-auth-callback")({
 });
 
 function VKAuthCallbackPage() {
+  const { LL } = useI18nContext();
+
   const { code, state, device_id } = Route.useSearch();
   const { refreshUser } = useUser();
   const navigate = useNavigate();
@@ -38,7 +41,8 @@ function VKAuthCallbackPage() {
 
     if (!exactCode) {
       setStatus("error");
-      toast.error("Код авторизации VK не найден");
+      toast.error(LL.auth.socialAuthCallback.vk.errorOne());
+      // toast.error("Код авторизации VK не найден");
       return;
     }
 
@@ -62,7 +66,8 @@ function VKAuthCallbackPage() {
           // Обновляем контекст пользователя
           await refreshUser();
 
-          toast.success("Успешный вход через VK ID!");
+          toast.success(LL.auth.socialAuthCallback.vk.success());
+          // toast.success("Успешный вход через VK ID!");
           navigate({ to: "/$lang/profile" });
         } else {
           // Если бэкенд вернул дубликат или пустой ответ
@@ -71,7 +76,8 @@ function VKAuthCallbackPage() {
       } catch (error) {
         console.error("Ошибка VK авторизации бэкенда:", error);
         setStatus("error");
-        toast.error("Ошибка при обмене токенов VK ID");
+        toast.error(LL.auth.socialAuthCallback.vk.errorTwo());
+        // toast.error("Ошибка при обмене токенов VK ID");
         // В случае реального сетевого сбоя (например, таймаут) приоткрываем замок
         effectTriggered.current = false;
       }
@@ -90,10 +96,12 @@ function VKAuthCallbackPage() {
           <>
             <Spinner className="size-16 text-myMainColor mx-auto" />
             <h2 className="text-xl font-semibold text-gray-700">
-              Авторизация в магазине через VK ID
+              {LL.auth.socialAuthCallback.vk.loadingTitle()}
+              {/* Авторизация в магазине через VK ID */}
             </h2>
             <p className="text-sm text-gray-400">
-              Связываем профили экосистемы...
+              {LL.auth.socialAuthCallback.vk.loadingMessage()}
+              {/* Пожалуйста, подождите, мы cвязываем профили экосистемы... */}
             </p>
           </>
         ) : (
@@ -102,13 +110,19 @@ function VKAuthCallbackPage() {
             border border-red-100"
           >
             <h2 className="text-2xl font-bold text-red-600 mb-2">
-              Ошибка входа VK ID
+              {LL.auth.socialAuthCallback.vk.errorTitle()}
+              {/* Ошибка входа */}
             </h2>
+            <p className="text-gray-600 mb-6">
+              {LL.auth.socialAuthCallback.vk.errorMessage()}
+              {/* Произошла ошибка при обмене данными с сервером авторизации. */}
+            </p>
             <button
               onClick={() => navigate({ to: "/$lang/login" })}
               className="mt-4 px-4 py-2 bg-myMainColor text-white rounded-sm"
             >
-              Вернуться назад
+              {LL.auth.socialAuthCallback.vk.returnBtn()}
+              {/* Вернуться на страницу входа */}
             </button>
           </div>
         )}

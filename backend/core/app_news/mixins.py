@@ -6,62 +6,125 @@ import time
 from deep_translator import MyMemoryTranslator
 
 
-class MyMemoryAutoTranslateMixin:
-    """
-    Миксин для автоматического перевода указанных полей с русского на английский.
-    Должен использоваться в моделях, где подключен django-modeltranslation.
-    """
+# ------------- TwoWays - Russian To English and back ---------------
 
-    # Список полей для перевода (переопределяется в каждой модели)
+
+class MyMemoryAutoTranslateMixin:
     translate_fields = []
 
-    def save(self, *args, **kwargs):
-        to_translate = []
-        fields_to_update = []
+    def _translate_batch(self, texts, source_lang, target_lang):
+        """Вспомогательный метод для пакетного перевода в заданном направлении"""
+        if not texts:
+            return []
+            
+        time.sleep(1)
+        translator = MyMemoryTranslator(
+            source=source_lang,
+            target=target_lang,
+            proxied_clicks=True,
+            email="gaidysheff@gmail.com",
+        )
+        if len(texts) > 1:
+            return translator.translate_batch(texts)
+        return [translator.translate(texts[0])]
 
-        # 1. Сканируем поля модели и собираем те, где нужен перевод
+    def save(self, *args, **kwargs):
+        to_en_texts, to_en_fields = [], []
+        to_ru_texts, to_ru_fields = [], []
+
+        # 1. Распределяем поля по направлениям перевода
         for field_name in self.translate_fields:
             field_ru = getattr(self, f"{field_name}_ru", None)
             field_en = getattr(self, f"{field_name}_en", None)
 
-            # Если русское поле заполнено, а английское пустое — готовим к переводу
             if field_ru and not field_en:
-                to_translate.append(field_ru)
-                fields_to_update.append(field_name)
+                to_en_texts.append(field_ru)
+                to_en_fields.append(field_name)
+            elif field_en and not field_ru:
+                to_ru_texts.append(field_en)
+                to_ru_fields.append(field_name)
 
-        # 2. Если нашли поля для перевода, делаем ОДИН пакетный запрос
-        if to_translate:
+        # 2. Переводим с русского на английский
+        if to_en_texts:
             try:
-                time.sleep(1)  # Защита от спама по API
-
-                translator = MyMemoryTranslator(
-                    source="ru-RU",
-                    target="en-US",
-                    proxied_clicks=True,
-                    email="gaidysheff@gmail.com",
-                )
-
-                # Если переводим несколько полей — используем batch, если одно — обычный translate
-                if len(to_translate) > 1:
-                    translated_results = translator.translate_batch(to_translate)
-                else:
-                    translated_results = [translator.translate(to_translate[0])]
-
-                # 3. Динамически записываем результаты обратно в английские поля модели
-                for index, field_name in enumerate(fields_to_update):
-                    setattr(self, f"{field_name}_en", translated_results[index])
-
-                print(
-                    f"[AutoTranslate] Успешно переведены поля: {', '.join(fields_to_update)} в модели {self.__class__.__name__}"
-                )
-
+                results = self._translate_batch(to_en_texts, "ru-RU", "en-US")
+                for index, field_name in enumerate(to_en_fields):
+                    setattr(self, f"{field_name}_en", results[index])
+                print(f"[AutoTranslate RU->EN] Переведены: {', '.join(to_en_fields)}")
             except Exception as e:
-                print(
-                    f"[AutoTranslate] Ошибка при переводе полей в {self.__class__.__name__}: {e}"
-                )
+                print(f"[AutoTranslate RU->EN] Ошибка в {self.__class__.__name__}: {e}")
 
-        # 4. Вызываем стандартное сохранение Django
+        # 3. Переводим с английского на русский
+        if to_ru_texts:
+            try:
+                results = self._translate_batch(to_ru_texts, "en-US", "ru-RU")
+                for index, field_name in enumerate(to_ru_fields):
+                    setattr(self, f"{field_name}_ru", results[index])
+                print(f"[AutoTranslate EN->RU] Переведены: {', '.join(to_ru_fields)}")
+            except Exception as e:
+                print(f"[AutoTranslate EN->RU] Ошибка в {self.__class__.__name__}: {e}")
+
         super().save(*args, **kwargs)
+
+
+# ----------------- OneWay - Russian To English -------------------
+# "Этот вариант только для одного направления перевода с русского на английский"
+# class RussianToEnglishAutoTranslateMixin:
+#     """
+#     Миксин для автоматического перевода указанных полей с русского на английский.
+#     Должен использоваться в моделях, где подключен django-modeltranslation.
+#     """
+
+#     # Список полей для перевода (переопределяется в каждой модели)
+#     translate_fields = []
+
+#     def save(self, *args, **kwargs):
+#         to_translate = []
+#         fields_to_update = []
+
+#         # 1. Сканируем поля модели и собираем те, где нужен перевод
+#         for field_name in self.translate_fields:
+#             field_ru = getattr(self, f"{field_name}_ru", None)
+#             field_en = getattr(self, f"{field_name}_en", None)
+
+#             # Если русское поле заполнено, а английское пустое — готовим к переводу
+#             if field_ru and not field_en:
+#                 to_translate.append(field_ru)
+#                 fields_to_update.append(field_name)
+
+#         # 2. Если нашли поля для перевода, делаем ОДИН пакетный запрос
+#         if to_translate:
+#             try:
+#                 time.sleep(1)  # Защита от спама по API
+
+#                 translator = MyMemoryTranslator(
+#                     source="ru-RU",
+#                     target="en-US",
+#                     proxied_clicks=True,
+#                     email="gaidysheff@gmail.com",
+#                 )
+
+#                 # Если переводим несколько полей — используем batch, если одно — обычный translate
+#                 if len(to_translate) > 1:
+#                     translated_results = translator.translate_batch(to_translate)
+#                 else:
+#                     translated_results = [translator.translate(to_translate[0])]
+
+#                 # 3. Динамически записываем результаты обратно в английские поля модели
+#                 for index, field_name in enumerate(fields_to_update):
+#                     setattr(self, f"{field_name}_en", translated_results[index])
+
+#                 print(
+#                     f"[AutoTranslate] Успешно переведены поля: {', '.join(fields_to_update)} в модели {self.__class__.__name__}"
+#                 )
+
+#             except Exception as e:
+#                 print(
+#                     f"[AutoTranslate] Ошибка при переводе полей в {self.__class__.__name__}: {e}"
+#                 )
+
+#         # 4. Вызываем стандартное сохранение Django
+#         super().save(*args, **kwargs)
 
 
 # -------------------- Вариант через GoogleTranslator --------------------

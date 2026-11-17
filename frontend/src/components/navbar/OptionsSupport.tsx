@@ -16,7 +16,7 @@ const OptionsSupport = () => {
   // Получаем доступ к глобальному состоянию роутера
   const router = useRouter();
 
-  const { locale } = useI18nContext();
+  const { LL, locale } = useI18nContext();
 
   // Определяем, на какой язык мы хотим переключить пользователя
   const nextLang = locale === "ru" ? "en" : "ru";
@@ -74,7 +74,8 @@ const OptionsSupport = () => {
             </button>
           </TooltipTrigger>
           <TooltipContent mainColorTooltip side="bottom">
-            <p>Язык</p>
+            <p>{LL.navBar.language()}</p>
+            {/* <p>Язык</p> */}
           </TooltipContent>
         </Tooltip>
       </div>
@@ -87,7 +88,8 @@ const OptionsSupport = () => {
           </div>
         </TooltipTrigger>
         <TooltipContent mainColorTooltip side="bottom">
-          <p>Валюта</p>
+          <p>{LL.navBar.currency()}</p>
+          {/* <p>Валюта</p> */}
         </TooltipContent>
       </Tooltip>
 
@@ -101,7 +103,8 @@ const OptionsSupport = () => {
           )}
         </TooltipTrigger>
         <TooltipContent mainColorTooltip side="bottom">
-          <p>Тема</p>
+          <p>{LL.navBar.theme()}</p>
+          {/* <p>Тема</p> */}
         </TooltipContent>
       </Tooltip>
     </div>

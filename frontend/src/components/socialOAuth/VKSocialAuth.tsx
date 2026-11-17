@@ -5,6 +5,7 @@ import { useCallback, type ReactElement } from "react";
 import MailRuLogo from "@/assets/images/icons/logo-mailru.svg";
 import OKLogo from "@/assets/images/icons/logo-ok.svg";
 import VKLogo from "@/assets/images/icons/logo-vk.svg";
+import { useI18nContext } from "@/i18n/i18n-react";
 
 // import { useCallback, useEffect, type ReactElement } from "react";
 
@@ -32,12 +33,15 @@ import VKLogo from "@/assets/images/icons/logo-vk.svg";
 const VKIDOAuthButton = ({
   provider,
   label,
+  title,
 }: {
   provider: "vkid" | "ok_ru" | "mail_ru";
   label: ReactElement;
+  title: string;
 }) => {
   const CLIENT_ID = import.meta.env.VITE_VKID_CLIENT_ID; // client_id от VK ID
   const BASE_URL = import.meta.env.VITE_API_FRONTEND_URL;
+
   // const REDIRECT_URI = encodeURIComponent(`${BASE_URL}/ru/vk-auth-callback`);
 
   // const handleClick = useCallback(async () => {
@@ -108,6 +112,7 @@ const VKIDOAuthButton = ({
       onClick={handleClick}
       className="w-full flex items-center justify-center gap-2 border border-gray-300
         rounded-sm p-2 hover:bg-gray-50 transition-all cursor-pointer"
+      title={title}
     >
       <div>{label}</div>
     </button>
@@ -124,13 +129,26 @@ const MailRu = (
   <img className="grow-0 w-auto h-[3rem]" src={MailRuLogo} alt="Yandex Logo" />
 );
 
-// Использование — три кнопки, один client_id
-const VKSocialAuth = () => (
-  <div className="flex gap-2">
-    <VKIDOAuthButton provider="vkid" label={VK} />
-    <VKIDOAuthButton provider="ok_ru" label={OK} />
-    <VKIDOAuthButton provider="mail_ru" label={MailRu} />
-  </div>
-);
-
+const VKSocialAuth = () => {
+  const { LL } = useI18nContext();
+  return (
+    <div className="flex gap-2">
+      <VKIDOAuthButton
+        provider="vkid"
+        label={VK}
+        title={LL.auth.socialAuthCallback.vk.vkBtn()}
+      />
+      <VKIDOAuthButton
+        provider="ok_ru"
+        label={OK}
+        title={LL.auth.socialAuthCallback.vk.okBtn()}
+      />
+      <VKIDOAuthButton
+        provider="mail_ru"
+        label={MailRu}
+        title={LL.auth.socialAuthCallback.vk.mrBtn()}
+      />
+    </div>
+  );
+};
 export default VKSocialAuth;

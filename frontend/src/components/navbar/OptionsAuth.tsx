@@ -24,7 +24,7 @@ import { useUser } from "@/store/UserContext.tsx";
 
 // const OptionsAuth = ({ mobile }: Props) => {
 const OptionsAuth = () => {
-  const { locale } = useI18nContext();
+  const { LL, locale } = useI18nContext();
 
   const { cartItemsCount, cartCode, clearCartAndLogout } = useCart();
 
@@ -129,7 +129,8 @@ const OptionsAuth = () => {
                   </Link>
                 </TooltipTrigger>
                 <TooltipContent mainColorTooltip side="bottom">
-                  <p>User's Profile</p>
+                  <p>{LL.navBar.profile()}</p>
+                  {/* <p>User's Profile</p> */}
                 </TooltipContent>
               </Tooltip>
 
@@ -145,7 +146,8 @@ const OptionsAuth = () => {
                   </button>
                 </TooltipTrigger>
                 <TooltipContent mainColorTooltip side="bottom">
-                  <p>Logout</p>
+                  <p>{LL.navBar.logout()}</p>
+                  {/* <p>Logout</p> */}
                 </TooltipContent>
               </Tooltip>
 
@@ -167,7 +169,8 @@ const OptionsAuth = () => {
                   </button>
                 </TooltipTrigger>
                 <TooltipContent mainColorTooltip side="bottom">
-                  <p>LogIn</p>
+                  <p>{LL.navBar.login()}</p>
+                  {/* <p>LogIn</p> */}
                 </TooltipContent>
               </Tooltip>
 
@@ -183,7 +186,8 @@ const OptionsAuth = () => {
                   </button>
                 </TooltipTrigger>
                 <TooltipContent mainColorTooltip side="bottom">
-                  <p>SignUp</p>
+                  <p>{LL.navBar.signUp()}</p>
+                  {/* <p>SignUp</p> */}
                 </TooltipContent>
               </Tooltip>
 
@@ -229,7 +233,8 @@ const OptionsAuth = () => {
             </Link>
           </TooltipTrigger>
           <TooltipContent mainColorTooltip side="bottom">
-            <p>Корзина</p>
+            <p>{LL.navBar.cart()}</p>
+            {/* <p>Корзина</p> */}
           </TooltipContent>
         </Tooltip>
       </div>

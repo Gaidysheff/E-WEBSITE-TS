@@ -3,10 +3,13 @@ import privateApi from "@/api/api.ts";
 
 import { queryOptions } from "@tanstack/react-query";
 import { type Order } from "@/lib/types.ts";
+import { useI18nContext } from "@/i18n/i18n-react";
 
 const getOrdersOptions = (email: string) => {
+  const { locale } = useI18nContext();
+
   return queryOptions({
-    queryKey: ["userOrders", email],
+    queryKey: ["userOrders", email, locale],
     queryFn: () => getOrdersAction(email),
   });
 };

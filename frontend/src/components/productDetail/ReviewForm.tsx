@@ -86,7 +86,8 @@ const ReviewForm = ({
     setIsReviewFormOpen(true);
 
     if (!id || !user?.email || !clickedRating || !customerReview || !slug) {
-      toast.error("All fields are required");
+      toast.error(LL.productSection.toast.error());
+      // toast.error("All fields are required");
       throw new Error("All fields are required");
     }
 
@@ -98,10 +99,12 @@ const ReviewForm = ({
 
     try {
       await createReviewAction(formData);
-      toast.success("Review added successfully!");
+      toast.success(LL.productSection.toast.add.success());
+      // toast.success("Review added successfully!");
       await router.invalidate(); // МАГИЯ: заставляет лоадеры текущей страницы перекачать данные
     } catch (error: any) {
-      toast.error("Something went wrong");
+      toast.error(LL.productSection.toast.add.error());
+      // toast.error("Something went wrong");
       throw error;
     } finally {
       setIsReviewFormOpen(false);
@@ -124,10 +127,12 @@ const ReviewForm = ({
 
     try {
       await updateReviewAction(formData);
-      toast.success("Review updated successfully!");
+      toast.success(LL.productSection.toast.update.success());
+      // toast.success("Review updated successfully!");
       await router.invalidate();
     } catch (error: any) {
-      toast.error("Something went wrong");
+      toast.error(LL.productSection.toast.update.error());
+      // toast.error("Something went wrong");
       throw error;
     } finally {
       setReviewBtnLoader(false);

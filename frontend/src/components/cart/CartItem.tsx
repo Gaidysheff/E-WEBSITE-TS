@@ -19,9 +19,9 @@ interface Props {
 }
 
 const CartItem = ({ cartItem }: Props) => {
-  const { formatPrice } = useCurrency();
-
   const { LL } = useI18nContext();
+
+  const { formatPrice } = useCurrency();
 
   const { setCartItemsCount, refreshCart, updateLocalQuantity } = useCart();
 
@@ -58,11 +58,15 @@ const CartItem = ({ cartItem }: Props) => {
 
     try {
       await updateCartItemAction(formData);
-      toast.success(`Item - ${productName}'s quantity has been updated`);
+      toast.success(
+        `${LL.cart.toast.update.successOne()}${productName}${LL.cart.toast.update.successTwo()}`,
+      );
+      // toast.success(`Item - ${productName}'s quantity has been updated`);
       // toast.success("Selected item updated successfully!");
       refreshCart();
     } catch (error) {
-      toast.error("Update failed. Please try again.");
+      toast.error(LL.cart.toast.update.error());
+      // toast.error("Update failed. Please try again.");
     } finally {
       // Выключаем лоадер и при успехе, и при ошибке
       setCartItemUpdateLoader(false);
@@ -79,14 +83,18 @@ const CartItem = ({ cartItem }: Props) => {
 
     try {
       await deleteCartItemAction(formData);
-      toast.success(`Item - ${productName} has been deleted`);
+      toast.success(
+        `${LL.cart.toast.delete.successOne()}${productName}${LL.cart.toast.delete.successTwo()}`,
+      );
+      // toast.success(`Item - ${productName} has been deleted`);
       // toast.success("Selected item deleted successfully!");
 
       setCartItemsCount((current) => current - cartItem.quantity);
 
       refreshCart();
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error(LL.cart.toast.delete.error());
+      // toast.error("Something went wrong");
     }
   };
 

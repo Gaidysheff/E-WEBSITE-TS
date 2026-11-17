@@ -130,9 +130,11 @@ function CheckoutPage() {
       } catch (err) {
         // Выводим toast пользователю, чтобы он видел ошибку шлюза
         toast.error(
-          typeof err === "string" ? err : "Payment Error. Check card details.",
+          typeof err === "string" ? err : LL.checkout.toast.onSubmit.error(),
+          // "Payment Error. Check card details.",
         );
-        console.error("Caught in onSubmit:", err);
+
+        // console.error("Caught in onSubmit:", err);
         // Ошибка здесь вернет кнопку в обычное состояние
       }
       // 2. После завершения async функции isSubmitting вернется в false
@@ -226,7 +228,8 @@ function CheckoutPage() {
 
     if (CardData.userName === "FAIL TEST") {
       // new Promise((res) => setTimeout(res, 2000));
-      toast.error("Имитация ошибки: Карта отклонена");
+      toast.error(LL.checkout.toast.fail.error());
+      // toast.error("Имитация ошибки: Карта отклонена");
       // return reject("Declined");
       throw new Error("Declined");
     }
@@ -281,7 +284,8 @@ function CheckoutPage() {
       const result = (await paymentActionCP(paymentData)) as CPResponse;
 
       if (result.Success) {
-        toast.success("Payment successful!");
+        toast.success(LL.checkout.toast.result.success());
+        // toast.success("Payment successful!");
 
         // clearCartAfterOrder(); // Очищаем стейт
 
@@ -292,7 +296,8 @@ function CheckoutPage() {
 
         return result;
       } else {
-        toast.error(`Payment declined: ${result.Message}`);
+        toast.error(`${LL.checkout.toast.result.error()} ${result.Message}`);
+        // toast.error(`Payment declined: ${result.Message}`);
         throw new Error(result.Message);
       }
 
@@ -331,10 +336,12 @@ function CheckoutPage() {
       // Если это понятная ошибка валидации от CloudPayments
       // (как {cardNumber: 'CardNumber_Invalid'})
       if (apiError?.cardNumber === "CardNumber_Invalid" || apiError?.message) {
-        toast.error("Payment Error. Check card details.");
+        toast.error(LL.checkout.toast.server.errorOne());
+        // toast.error("Payment Error. Check card details.");
       } else {
         // Если это реально упал сервер или пропал интернет
-        toast.error("Connection error. Please try again.");
+        toast.error(LL.checkout.toast.server.errorTwo());
+        // toast.error("Connection error. Please try again.");
       }
 
       throw apiError;
@@ -374,7 +381,8 @@ function CheckoutPage() {
       }
       if (event.data === "3ds-fail") {
         setIs3DSModalOpen(false);
-        toast.error("3D Secure verification failed");
+        toast.error(LL.checkout.toast.server.errorThree());
+        // toast.error("3D Secure verification failed");
       }
     };
 

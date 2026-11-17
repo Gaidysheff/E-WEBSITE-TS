@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Spinner } from "@/components/ui/spinner";
 import { publicApi } from "@/api/api.ts";
 import { toast } from "react-toastify";
+import { useI18nContext } from "@/i18n/i18n-react";
 import { useUser } from "@/store/UserContext";
 
 export const Route = createFileRoute("/$lang/_auth/yandex-auth-callback")({
@@ -15,6 +16,8 @@ export const Route = createFileRoute("/$lang/_auth/yandex-auth-callback")({
 });
 
 function YandexAuthCallbackPage() {
+  const { LL } = useI18nContext();
+
   const { code } = Route.useSearch();
 
   const { refreshUser } = useUser();
@@ -32,7 +35,8 @@ function YandexAuthCallbackPage() {
 
     if (!code) {
       setStatus("error");
-      toast.error("Код авторизации не найден");
+      toast.error(LL.auth.socialAuthCallback.yandex.errorOne());
+      // toast.error("Код авторизации не найден");
       return;
     }
 
@@ -54,7 +58,8 @@ function YandexAuthCallbackPage() {
 
           await refreshUser();
 
-          toast.success("Успешный вход через Yandex ID!");
+          toast.success(LL.auth.socialAuthCallback.yandex.success());
+          // toast.success("Успешный вход через Yandex ID!");
 
           // Перенаправляем пользователя в его личный профиль
           navigate({ to: "/$lang/profile" });
@@ -72,7 +77,8 @@ function YandexAuthCallbackPage() {
           console.error("Ошибка социальной авторизации:", error);
         }
         setStatus("error");
-        toast.error("Не удалось войти через социальную сеть");
+        toast.error(LL.auth.socialAuthCallback.yandex.errorTwo());
+        // toast.error("Не удалось войти через социальную сеть");
       }
     };
 
@@ -89,10 +95,12 @@ function YandexAuthCallbackPage() {
           <>
             <Spinner className="size-16 text-myMainColor mx-auto" />
             <h2 className="text-xl font-semibold text-gray-700">
-              Авторизация в магазине через Yandex ID...
+              {LL.auth.socialAuthCallback.yandex.loadingTitle()}
+              {/* Авторизация в магазине через YandexID */}
             </h2>
             <p className="text-sm text-gray-400">
-              Пожалуйста, подождите, мы настраиваем ваш профиль.
+              {LL.auth.socialAuthCallback.yandex.loadingMessage()}
+              {/* Пожалуйста, подождите, мы настраиваем ваш профиль. */}
             </p>
           </>
         ) : (
@@ -101,17 +109,20 @@ function YandexAuthCallbackPage() {
             border border-red-100"
           >
             <h2 className="text-2xl font-bold text-red-600 mb-2">
-              Ошибка входа
+              {LL.auth.socialAuthCallback.yandex.errorTitle()}
+              {/* Ошибка входа */}
             </h2>
             <p className="text-gray-600 mb-6">
-              Произошла ошибка при обмене данными с сервером авторизации.
+              {LL.auth.socialAuthCallback.yandex.errorMessage()}
+              {/* Произошла ошибка при обмене данными с сервером авторизации. */}
             </p>
             <button
               onClick={() => navigate({ to: "/$lang/login" })}
               className="px-4 py-2 bg-primary text-white rounded-sm
               hover:scale-105 transition-all cursor-pointer"
             >
-              Вернуться на страницу входа
+              {LL.auth.socialAuthCallback.yandex.returnBtn()}
+              {/* Вернуться на страницу входа */}
             </button>
           </div>
         )}

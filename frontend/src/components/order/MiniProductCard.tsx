@@ -11,6 +11,7 @@ import { addToCartAction } from "@/api/actions.ts";
 // import { useParams } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { AppLink as Link } from "@/components/appLink/AppLink";
+import { useI18nContext } from "@/i18n/i18n-react";
 
 interface Props {
   item: OrderItem | WishList;
@@ -18,6 +19,8 @@ interface Props {
 }
 
 const MiniProductCard = ({ item, usedForOrder }: Props) => {
+  const { LL } = useI18nContext();
+
   // / Внутри компонента MiniProductCard
   // const { lang } = useParams({
   //   from: "/$lang/_mainLayout/_authenticated/profile",
@@ -31,7 +34,10 @@ const MiniProductCard = ({ item, usedForOrder }: Props) => {
 
   const handleBuyAgain = async () => {
     try {
-      toast.loading(`Добавляем ${item.product.name}...`);
+      toast.loading(
+        `${LL.profile.toast.addToCart.loading()} "${item.product.name}" ...`,
+      );
+      // toast.loading(`Добавляем ${item.product.name}...`);
 
       const formData = new FormData();
       formData.set("product_id", String(item.product.id));
@@ -42,11 +48,15 @@ const MiniProductCard = ({ item, usedForOrder }: Props) => {
       await addToCartAction(formData);
 
       toast.dismiss();
-      toast.success(`${item.product.name} добавлен в корзину!`);
+      toast.success(
+        `${LL.profile.toast.addToCart.successOne()}${item.product.name}${LL.profile.toast.addToCart.successTwo()}`,
+      );
+      // toast.success(`Товар ${item.product.name} добавлен в корзину!`);
       refreshCart();
     } catch (error) {
       toast.dismiss();
-      toast.error("Ошибка при добавлении товара.");
+      toast.error(LL.profile.toast.addToCart.error());
+      // toast.error("Ошибка при добавлении товара.");
     }
   };
 
@@ -116,7 +126,8 @@ const MiniProductCard = ({ item, usedForOrder }: Props) => {
           hover:bg-myMainColor/10 rounded-xl"
           onClick={handleBuyAgain}
         >
-          Купить снова
+          {LL.profile.buyAgain()}
+          {/* Купить снова */}
         </Button>
       ) : (
         // Если это Wishlist (usedForOrder === false или undefined)
@@ -128,7 +139,8 @@ const MiniProductCard = ({ item, usedForOrder }: Props) => {
           hover:bg-myMainColorDark rounded-xl"
           onClick={handleBuyAgain}
         >
-          В корзину
+          {LL.profile.toCart()}
+          {/* В корзину */}
         </Button>
       )}
     </div>

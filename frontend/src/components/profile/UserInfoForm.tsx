@@ -197,11 +197,11 @@ const UserInfoForm = ({ setIsModalOpen }: Props) => {
         // Закрываем Модальное окно ТОЛЬКО после успешного ответа
         setIsModalOpen(false);
 
-        // toast.success("LL.address.addressSaved()"); // Используем перевод
-        toast.success("Данные успешно сохранены!");
+        toast.success(LL.address.addressSaved()); // Используем перевод
+        // toast.success("Данные успешно сохранены!");
       } catch (err) {
-        // toast.error("LL.address.saveError()");
-        toast.error("Ошибка при сохранении данных");
+        toast.error(LL.address.saveError());
+        // toast.error("Ошибка при сохранении данных");
       } finally {
         setBtnLoader(false);
       }

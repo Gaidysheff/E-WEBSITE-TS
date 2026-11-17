@@ -7,6 +7,7 @@ import { useCart } from "@/store/CartContext.tsx";
 import { ShoppingCart } from "lucide-react";
 import { toast } from "react-toastify";
 import MiniProductCard from "./MiniProductCard";
+import { useI18nContext } from "@/i18n/i18n-react";
 
 // import { userOrdersOptions } from "@/api/queryOptions/userOrdersOptions.ts";
 interface Props {
@@ -14,6 +15,8 @@ interface Props {
 }
 
 const IndividualOrder = ({ order }: Props) => {
+  const { LL } = useI18nContext();
+
   const orderItems = order.items;
 
   const { refreshCart, cartCode } = useCart();
@@ -22,7 +25,8 @@ const IndividualOrder = ({ order }: Props) => {
 
   const handleRepeatOrder = async () => {
     try {
-      toast.loading("Переносим товары в корзину...");
+      toast.loading(LL.profile.toast.moveToCart.loading());
+      // toast.loading("Переносим товары в корзину...");
 
       // Проходим циклом по всем товарам из старого заказа
       for (const item of orderItems) {
@@ -36,20 +40,22 @@ const IndividualOrder = ({ order }: Props) => {
       }
 
       toast.dismiss();
-      toast.success("Товары успешно добавлены в корзину! 🛒");
+      toast.success(LL.profile.toast.moveToCart.success());
+      // toast.success("Товары успешно добавлены в корзину! 🛒");
 
       refreshCart(); // Обновляем стейт корзины в шапке
       navigate({ to: `/$lang/cart/${cartCode}` });
       // Телепортируем пользователя в корзину
     } catch (error) {
       toast.dismiss();
-      toast.error("Не удалось повторить заказ. Попробуйте вручную.");
+      toast.error(LL.profile.toast.moveToCart.error());
+      // toast.error("Не удалось повторить заказ. Попробуйте вручную.");
     }
   };
 
   return (
     <div
-      className="w-full border border-gray-400 bg-card px-4 py-4 rounded-lg
+      className="w-full border border-gray-400 bg-card px-4 pt-4 rounded-lg
       shadow-sm"
     >
       {/* Order Header */}
@@ -61,7 +67,8 @@ const IndividualOrder = ({ order }: Props) => {
           className="text-sm sm:text-base font-medium text-primaryDark
           max-2xsm:hidden"
         >
-          ORDER ID:{" "}
+          {LL.profile.orderID()}
+          {/* ORDER ID: */}{" "}
           <span className="text-green-600 font-semibold">
             {order.checkout_id.slice(0, 22)}
             {/* {order.stripe_checkout_id.slice(0, 22)} */}
@@ -73,7 +80,8 @@ const IndividualOrder = ({ order }: Props) => {
           className="border-myMainColor text-myMainColor hover:bg-myMainColor/10
           rounded-full"
           onClick={handleRepeatOrder}
-          title="Повторить заказ целиком"
+          title={LL.profile.repeatAll()}
+          // title="Повторить заказ целиком"
         >
           <ShoppingCart className="size-4" />
         </Button>

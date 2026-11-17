@@ -16,7 +16,8 @@ const OrderContainer = () => {
   const { data: orders, error, isPending } = useQuery(getOrdersOptions(email));
 
   if (error) {
-    toast.error("An unknown error occured");
+    toast.error(LL.profile.toast.orderContainer.error());
+    // toast.error("An unknown error occured");
   }
 
   if (!orders || orders.length == 0) {
@@ -42,7 +43,7 @@ const OrderContainer = () => {
 
   return (
     <div
-      className="w-full h-[320px] sm:h-[410px] overflow-y-auto space-y-6
+      className="w-full h-[320px] sm:h-[440px] overflow-y-auto space-y-6
       rounded-md bg-card"
     >
       {isPending && <Spinner className="size-30 text-myMainColor mx-auto" />}

@@ -1,6 +1,9 @@
 import YandexLogo from "@/assets/images/icons/logo-yandex.svg";
+import { useI18nContext } from "@/i18n/i18n-react";
 
 const YandexOAuth = () => {
+  const { LL } = useI18nContext();
+
   const YANDEX_CLIENT_ID = import.meta.env.VITE_YANDEX_CLIENT_ID;
 
   // Ссылка-редирект должна СТРОГО совпадать с тем, что вы вписали в панели Яндекса
@@ -29,6 +32,7 @@ const YandexOAuth = () => {
         rel="noopener noreferrer"
         className="flex items-center justify-center gap-2 border border-gray-300
         rounded-sm p-2 hover:bg-gray-50 transition-all cursor-pointer"
+        title={LL.auth.socialAuthCallback.yandex.yandexBtn()}
       >
         <img
           className="grow-0 w-auto h-[3rem]"

@@ -32,6 +32,56 @@ type RootTranslation = {
 		 */
 		failed: string
 	}
+	navBar: {
+		/**
+		 * н​а​ ​Г​л​а​в​н​у​ю
+		 */
+		main: string
+		/**
+		 * К​а​т​а​л​о​г
+		 */
+		catalog: string
+		/**
+		 * Н​а​с​т​р​о​й​к​и
+		 */
+		settings: string
+		/**
+		 * Ф​и​л​ь​т​р​а​ц​и​я​ ​т​о​в​а​р​а
+		 */
+		productFiltering: string
+		/**
+		 * П​р​о​ф​и​л​ь​ ​п​о​л​ь​з​о​в​а​т​е​л​я
+		 */
+		profile: string
+		/**
+		 * В​ы​й​т​и
+		 */
+		logout: string
+		/**
+		 * А​в​т​о​р​и​з​о​в​а​т​ь​с​я
+		 */
+		login: string
+		/**
+		 * З​а​р​е​г​и​с​т​р​и​р​о​в​а​т​ь​с​я
+		 */
+		signUp: string
+		/**
+		 * К​о​р​з​и​н​а
+		 */
+		cart: string
+		/**
+		 * Я​з​ы​к
+		 */
+		language: string
+		/**
+		 * В​а​л​ю​т​а
+		 */
+		currency: string
+		/**
+		 * Т​е​м​а
+		 */
+		theme: string
+	}
 	auth: {
 		/**
 		 * E​-​S​h​o​p​ ​|​ ​А​в​т​о​р​и​з​а​ц​и​я
@@ -210,30 +260,90 @@ type RootTranslation = {
 		 */
 		tooLong: string
 		socialAuthCallback: {
-			/**
-			 * А​в​т​о​р​и​з​а​ц​и​я​ ​в​ ​м​а​г​а​з​и​н​е​ ​ч​е​р​е​з​ ​Y​a​n​d​e​x​I​D
-			 */
-			loadingTitle: string
-			/**
-			 * П​о​ж​а​л​у​й​с​т​а​,​ ​п​о​д​о​ж​д​и​т​е​,​ ​м​ы​ ​н​а​с​т​р​а​и​в​а​е​м​ ​в​а​ш​ ​п​р​о​ф​и​л​ь​.
-			 */
-			loadingMessage: string
-			/**
-			 * О​ш​и​б​к​а​ ​в​х​о​д​а
-			 */
-			errorTitle: string
-			/**
-			 * П​р​о​и​з​о​ш​л​а​ ​о​ш​и​б​к​а​ ​п​р​и​ ​о​б​м​е​н​е​ ​д​а​н​н​ы​м​и​ ​с​ ​с​е​р​в​е​р​о​м​ ​а​в​т​о​р​и​з​а​ц​и​и​.
-			 */
-			errorMessage: string
-			/**
-			 * В​е​р​н​у​т​ь​с​я​ ​н​а​ ​с​т​р​а​н​и​ц​у​ ​в​х​о​д​а
-			 */
-			returnBtn: string
-			/**
-			 * В​о​й​т​и​ ​ч​е​р​е​з​ ​Я​н​д​е​к​с
-			 */
-			yandexBtn: string
+			yandex: {
+				/**
+				 * А​в​т​о​р​и​з​а​ц​и​я​ ​в​ ​м​а​г​а​з​и​н​е​ ​ч​е​р​е​з​ ​Y​a​n​d​e​x​I​D
+				 */
+				loadingTitle: string
+				/**
+				 * П​о​ж​а​л​у​й​с​т​а​,​ ​п​о​д​о​ж​д​и​т​е​,​ ​м​ы​ ​н​а​с​т​р​а​и​в​а​е​м​ ​в​а​ш​ ​п​р​о​ф​и​л​ь​.
+				 */
+				loadingMessage: string
+				/**
+				 * У​с​п​е​ш​н​ы​й​ ​в​х​о​д​ ​ч​е​р​е​з​ ​Y​a​n​d​e​x​ ​I​D​!
+				 */
+				success: string
+				/**
+				 * К​о​д​ ​а​в​т​о​р​и​з​а​ц​и​и​ ​н​е​ ​н​а​й​д​е​н
+				 */
+				errorOne: string
+				/**
+				 * Н​е​ ​у​д​а​л​о​с​ь​ ​в​о​й​т​и​ ​ч​е​р​е​з​ ​с​о​ц​и​а​л​ь​н​у​ю​ ​с​е​т​ь
+				 */
+				errorTwo: string
+				/**
+				 * О​ш​и​б​к​а​ ​в​х​о​д​а
+				 */
+				errorTitle: string
+				/**
+				 * П​р​о​и​з​о​ш​л​а​ ​о​ш​и​б​к​а​ ​п​р​и​ ​о​б​м​е​н​е​ ​д​а​н​н​ы​м​и​ ​с​ ​с​е​р​в​е​р​о​м​ ​а​в​т​о​р​и​з​а​ц​и​и​.
+				 */
+				errorMessage: string
+				/**
+				 * В​е​р​н​у​т​ь​с​я​ ​н​а​ ​с​т​р​а​н​и​ц​у​ ​в​х​о​д​а
+				 */
+				returnBtn: string
+				/**
+				 * В​о​й​т​и​ ​ч​е​р​е​з​ ​Я​н​д​е​к​с
+				 */
+				yandexBtn: string
+			}
+			vk: {
+				/**
+				 * А​в​т​о​р​и​з​а​ц​и​я​ ​в​ ​м​а​г​а​з​и​н​е​ ​ч​е​р​е​з​ ​V​K​ ​I​D
+				 */
+				loadingTitle: string
+				/**
+				 * П​о​ж​а​л​у​й​с​т​а​,​ ​п​о​д​о​ж​д​и​т​е​,​ ​м​ы​ ​с​в​я​з​ы​в​а​е​м​ ​п​р​о​ф​и​л​и​ ​э​к​о​с​и​с​т​е​м​ы​.​.​.
+				 */
+				loadingMessage: string
+				/**
+				 * У​с​п​е​ш​н​ы​й​ ​в​х​о​д​ ​ч​е​р​е​з​ ​V​K​ ​I​D​!
+				 */
+				success: string
+				/**
+				 * К​о​д​ ​а​в​т​о​р​и​з​а​ц​и​и​ ​н​е​ ​н​а​й​д​е​н
+				 */
+				errorOne: string
+				/**
+				 * Н​е​ ​у​д​а​л​о​с​ь​ ​в​о​й​т​и​ ​ч​е​р​е​з​ ​с​о​ц​и​а​л​ь​н​у​ю​ ​с​е​т​ь
+				 */
+				errorTwo: string
+				/**
+				 * О​ш​и​б​к​а​ ​в​х​о​д​а
+				 */
+				errorTitle: string
+				/**
+				 * П​р​о​и​з​о​ш​л​а​ ​о​ш​и​б​к​а​ ​п​р​и​ ​о​б​м​е​н​е​ ​д​а​н​н​ы​м​и​ ​с​ ​с​е​р​в​е​р​о​м​ ​а​в​т​о​р​и​з​а​ц​и​и​.
+				 */
+				errorMessage: string
+				/**
+				 * В​е​р​н​у​т​ь​с​я​ ​н​а​ ​с​т​р​а​н​и​ц​у​ ​в​х​о​д​а
+				 */
+				returnBtn: string
+				/**
+				 * В​о​й​т​и​ ​ч​е​р​е​з​ ​V​K
+				 */
+				vkBtn: string
+				/**
+				 * В​о​й​т​и​ ​ч​е​р​е​з​ ​M​a​i​l​R​u
+				 */
+				mrBtn: string
+				/**
+				 * В​о​й​т​и​ ​ч​е​р​е​з​ ​O​K
+				 */
+				okBtn: string
+			}
 		}
 	}
 	choices: {
@@ -433,6 +543,42 @@ type RootTranslation = {
 		 * О​т​з​ы​в​ы​ ​(​0​)​ ​-​ ​н​а​ ​д​а​н​н​ы​й​ ​м​о​м​е​н​т​ ​о​т​з​ы​в​о​в​ ​н​е​т​.
 		 */
 		noReview: string
+		toast: {
+			/**
+			 * В​с​е​ ​п​о​л​я​ ​о​б​я​з​а​т​е​л​ь​н​ы​ ​д​л​я​ ​з​а​п​о​л​н​е​н​и​я
+			 */
+			error: string
+			add: {
+				/**
+				 * О​т​з​ы​в​ ​у​с​п​е​ш​н​о​ ​д​о​б​а​в​л​е​н​!
+				 */
+				success: string
+				/**
+				 * Ч​т​о​-​т​о​ ​п​о​ш​л​о​ ​н​е​ ​т​а​к
+				 */
+				error: string
+			}
+			update: {
+				/**
+				 * О​т​з​ы​в​ ​у​с​п​е​ш​н​о​ ​о​б​н​о​в​л​ё​н​!
+				 */
+				success: string
+				/**
+				 * Ч​т​о​-​т​о​ ​п​о​ш​л​о​ ​н​е​ ​т​а​к
+				 */
+				error: string
+			}
+			review: {
+				/**
+				 * О​т​з​ы​в​ ​у​с​п​е​ш​н​о​ ​у​д​а​л​ё​н​!
+				 */
+				warning: string
+				/**
+				 * Ч​т​о​-​т​о​ ​п​о​ш​л​о​ ​н​е​ ​т​а​к
+				 */
+				error: string
+			}
+		}
 	}
 	filter: {
 		/**
@@ -627,6 +773,36 @@ type RootTranslation = {
 		 * О​б​н​о​в​л​я​е​м​ ​.​.​.
 		 */
 		updating: string
+		toast: {
+			'delete': {
+				/**
+				 * Т​о​в​а​р​ ​'
+				 */
+				successOne: string
+				/**
+				 * '​ ​б​ы​л​ ​у​д​а​л​ё​н
+				 */
+				successTwo: string
+				/**
+				 * Ч​т​о​-​т​о​ ​п​о​ш​л​о​ ​н​е​ ​т​а​к​!
+				 */
+				error: string
+			}
+			update: {
+				/**
+				 * К​о​л​и​ч​е​с​т​в​а​ ​т​о​в​а​р​а​ ​'
+				 */
+				successOne: string
+				/**
+				 * '​ ​б​ы​л​о​ ​о​б​н​о​в​л​е​н​о
+				 */
+				successTwo: string
+				/**
+				 * О​б​н​о​в​л​е​н​и​е​ ​н​е​ ​у​д​а​л​о​с​ь​.​ ​П​о​ж​а​л​у​й​с​т​а​,​ ​п​о​п​р​о​б​у​й​т​е​ ​е​щ​ё​ ​р​а​з​.
+				 */
+				error: string
+			}
+		}
 	}
 	checkout: {
 		/**
@@ -705,6 +881,44 @@ type RootTranslation = {
 		 * *​ ​О​п​л​а​т​а​ ​п​р​о​и​з​в​о​д​и​т​с​я​ ​в​ ​р​у​б​л​я​х​.​ ​C​у​м​м​а​ ​п​о​ ​к​у​р​с​у​ ​с​а​й​т​а​:​ ​~​ 
 		 */
 		footnote: string
+		toast: {
+			onSubmit: {
+				/**
+				 * О​ш​и​б​к​а​ ​о​п​л​а​т​ы​.​ ​П​р​о​в​е​р​ь​т​е​ ​д​а​н​н​ы​е​ ​к​а​р​т​ы​.
+				 */
+				error: string
+			}
+			fail: {
+				/**
+				 * И​м​и​т​а​ц​и​я​ ​о​ш​и​б​к​и​:​ ​К​а​р​т​а​ ​о​т​к​л​о​н​е​н​а
+				 */
+				error: string
+			}
+			result: {
+				/**
+				 * О​п​л​а​т​а​ ​п​р​о​ш​л​а​ ​у​с​п​е​ш​н​о​!
+				 */
+				success: string
+				/**
+				 * В​ ​о​п​л​а​т​е​ ​о​т​к​а​з​а​н​о​:​ 
+				 */
+				error: string
+			}
+			server: {
+				/**
+				 * О​ш​и​б​к​а​ ​о​п​л​а​т​ы​.​ ​П​р​о​в​е​р​ь​т​е​ ​д​а​н​н​ы​е​ ​к​а​р​т​ы​.
+				 */
+				errorOne: string
+				/**
+				 * О​ш​и​б​к​а​ ​п​о​д​к​л​ю​ч​е​н​и​я​.​ ​П​о​ж​а​л​у​й​с​т​а​,​ ​п​о​п​р​о​б​у​й​т​е​ ​е​щ​ё​ ​р​а​з​.
+				 */
+				errorTwo: string
+				/**
+				 * Н​е​ ​у​д​а​л​о​с​ь​ ​п​р​о​й​т​и​ ​п​р​о​в​е​р​к​у​ ​3​D​ ​S​e​c​u​r​e
+				 */
+				errorThree: string
+			}
+		}
 	}
 	bankCard: {
 		/**
@@ -912,7 +1126,7 @@ type RootTranslation = {
 		 */
 		email: string
 		/**
-		 * Л​о​г​и​н
+		 * И​м​я​ ​у​ч​ё​т​н​о​й​ ​з​а​п​и​с​и
 		 */
 		username: string
 		/**
@@ -940,11 +1154,11 @@ type RootTranslation = {
 		 */
 		street: string
 		/**
-		 * к​в​а​р​т​и​р​а
+		 * д​о​м
 		 */
 		house: string
 		/**
-		 * д​о​м
+		 * к​в​а​р​т​и​р​а
 		 */
 		apartment: string
 		/**
@@ -1011,6 +1225,68 @@ type RootTranslation = {
 		 * И​н​ф​о​р​м​а​ц​и​я​ ​о​т​с​у​т​с​т​в​у​е​т
 		 */
 		absentBirthday: string
+		/**
+		 * П​о​в​т​о​р​и​т​ь​ ​з​а​к​а​з​ ​ц​е​л​и​к​о​м
+		 */
+		repeatAll: string
+		toast: {
+			moveToCart: {
+				/**
+				 * П​е​р​е​н​о​с​и​м​ ​т​о​в​а​р​ы​ ​в​ ​к​о​р​з​и​н​у​.​.​.
+				 */
+				loading: string
+				/**
+				 * Т​о​в​а​р​ы​ ​у​с​п​е​ш​н​о​ ​д​о​б​а​в​л​е​н​ы​ ​в​ ​к​о​р​з​и​н​у​!​ ​�​�
+				 */
+				success: string
+				/**
+				 * Н​е​ ​у​д​а​л​о​с​ь​ ​п​о​в​т​о​р​и​т​ь​ ​з​а​к​а​з​.​ ​П​о​п​р​о​б​у​й​т​е​ ​в​р​у​ч​н​у​ю​.
+				 */
+				error: string
+			}
+			addToCart: {
+				/**
+				 * Д​о​б​а​в​л​я​е​м​ ​т​о​в​а​р
+				 */
+				loading: string
+				/**
+				 * Т​о​в​а​р​ ​'
+				 */
+				successOne: string
+				/**
+				 * '​ ​д​о​б​а​в​л​е​н​ ​в​ ​к​о​р​з​и​н​у​!​ ​�​�
+				 */
+				successTwo: string
+				/**
+				 * О​ш​и​б​к​а​ ​п​р​и​ ​д​о​б​а​в​л​е​н​и​и​ ​т​о​в​а​р​а​.
+				 */
+				error: string
+			}
+			orderContainer: {
+				/**
+				 * В​о​з​н​и​к​л​а​ ​н​е​и​з​в​е​с​т​н​а​я​ ​о​ш​и​б​к​а
+				 */
+				error: string
+			}
+			wishlist: {
+				/**
+				 * В​о​з​н​и​к​л​а​ ​н​е​и​з​в​е​с​т​н​а​я​ ​о​ш​и​б​к​а
+				 */
+				error: string
+			}
+		}
+		/**
+		 * К​у​п​и​т​ь​ ​с​н​о​в​а
+		 */
+		buyAgain: string
+		/**
+		 * В​ ​к​о​р​з​и​н​у
+		 */
+		toCart: string
+		/**
+		 * З​А​К​А​З​ ​№​:​ 
+		 */
+		orderID: string
 		emailChange: {
 			/**
 			 * П​о​д​т​в​е​р​д​и​т​ь
@@ -1318,6 +1594,56 @@ export type TranslationFunctions = {
 		 */
 		failed: () => LocalizedString
 	}
+	navBar: {
+		/**
+		 * на Главную
+		 */
+		main: () => LocalizedString
+		/**
+		 * Каталог
+		 */
+		catalog: () => LocalizedString
+		/**
+		 * Настройки
+		 */
+		settings: () => LocalizedString
+		/**
+		 * Фильтрация товара
+		 */
+		productFiltering: () => LocalizedString
+		/**
+		 * Профиль пользователя
+		 */
+		profile: () => LocalizedString
+		/**
+		 * Выйти
+		 */
+		logout: () => LocalizedString
+		/**
+		 * Авторизоваться
+		 */
+		login: () => LocalizedString
+		/**
+		 * Зарегистрироваться
+		 */
+		signUp: () => LocalizedString
+		/**
+		 * Корзина
+		 */
+		cart: () => LocalizedString
+		/**
+		 * Язык
+		 */
+		language: () => LocalizedString
+		/**
+		 * Валюта
+		 */
+		currency: () => LocalizedString
+		/**
+		 * Тема
+		 */
+		theme: () => LocalizedString
+	}
 	auth: {
 		/**
 		 * E-Shop | Авторизация
@@ -1496,30 +1822,90 @@ export type TranslationFunctions = {
 		 */
 		tooLong: () => LocalizedString
 		socialAuthCallback: {
-			/**
-			 * Авторизация в магазине через YandexID
-			 */
-			loadingTitle: () => LocalizedString
-			/**
-			 * Пожалуйста, подождите, мы настраиваем ваш профиль.
-			 */
-			loadingMessage: () => LocalizedString
-			/**
-			 * Ошибка входа
-			 */
-			errorTitle: () => LocalizedString
-			/**
-			 * Произошла ошибка при обмене данными с сервером авторизации.
-			 */
-			errorMessage: () => LocalizedString
-			/**
-			 * Вернуться на страницу входа
-			 */
-			returnBtn: () => LocalizedString
-			/**
-			 * Войти через Яндекс
-			 */
-			yandexBtn: () => LocalizedString
+			yandex: {
+				/**
+				 * Авторизация в магазине через YandexID
+				 */
+				loadingTitle: () => LocalizedString
+				/**
+				 * Пожалуйста, подождите, мы настраиваем ваш профиль.
+				 */
+				loadingMessage: () => LocalizedString
+				/**
+				 * Успешный вход через Yandex ID!
+				 */
+				success: () => LocalizedString
+				/**
+				 * Код авторизации не найден
+				 */
+				errorOne: () => LocalizedString
+				/**
+				 * Не удалось войти через социальную сеть
+				 */
+				errorTwo: () => LocalizedString
+				/**
+				 * Ошибка входа
+				 */
+				errorTitle: () => LocalizedString
+				/**
+				 * Произошла ошибка при обмене данными с сервером авторизации.
+				 */
+				errorMessage: () => LocalizedString
+				/**
+				 * Вернуться на страницу входа
+				 */
+				returnBtn: () => LocalizedString
+				/**
+				 * Войти через Яндекс
+				 */
+				yandexBtn: () => LocalizedString
+			}
+			vk: {
+				/**
+				 * Авторизация в магазине через VK ID
+				 */
+				loadingTitle: () => LocalizedString
+				/**
+				 * Пожалуйста, подождите, мы связываем профили экосистемы...
+				 */
+				loadingMessage: () => LocalizedString
+				/**
+				 * Успешный вход через VK ID!
+				 */
+				success: () => LocalizedString
+				/**
+				 * Код авторизации не найден
+				 */
+				errorOne: () => LocalizedString
+				/**
+				 * Не удалось войти через социальную сеть
+				 */
+				errorTwo: () => LocalizedString
+				/**
+				 * Ошибка входа
+				 */
+				errorTitle: () => LocalizedString
+				/**
+				 * Произошла ошибка при обмене данными с сервером авторизации.
+				 */
+				errorMessage: () => LocalizedString
+				/**
+				 * Вернуться на страницу входа
+				 */
+				returnBtn: () => LocalizedString
+				/**
+				 * Войти через VK
+				 */
+				vkBtn: () => LocalizedString
+				/**
+				 * Войти через MailRu
+				 */
+				mrBtn: () => LocalizedString
+				/**
+				 * Войти через OK
+				 */
+				okBtn: () => LocalizedString
+			}
 		}
 	}
 	choices: {
@@ -1717,6 +2103,42 @@ export type TranslationFunctions = {
 		 * Отзывы (0) - на данный момент отзывов нет.
 		 */
 		noReview: () => LocalizedString
+		toast: {
+			/**
+			 * Все поля обязательны для заполнения
+			 */
+			error: () => LocalizedString
+			add: {
+				/**
+				 * Отзыв успешно добавлен!
+				 */
+				success: () => LocalizedString
+				/**
+				 * Что-то пошло не так
+				 */
+				error: () => LocalizedString
+			}
+			update: {
+				/**
+				 * Отзыв успешно обновлён!
+				 */
+				success: () => LocalizedString
+				/**
+				 * Что-то пошло не так
+				 */
+				error: () => LocalizedString
+			}
+			review: {
+				/**
+				 * Отзыв успешно удалён!
+				 */
+				warning: () => LocalizedString
+				/**
+				 * Что-то пошло не так
+				 */
+				error: () => LocalizedString
+			}
+		}
 	}
 	filter: {
 		/**
@@ -1911,6 +2333,36 @@ export type TranslationFunctions = {
 		 * Обновляем ...
 		 */
 		updating: () => LocalizedString
+		toast: {
+			'delete': {
+				/**
+				 * Товар '
+				 */
+				successOne: () => LocalizedString
+				/**
+				 * ' был удалён
+				 */
+				successTwo: () => LocalizedString
+				/**
+				 * Что-то пошло не так!
+				 */
+				error: () => LocalizedString
+			}
+			update: {
+				/**
+				 * Количества товара '
+				 */
+				successOne: () => LocalizedString
+				/**
+				 * ' было обновлено
+				 */
+				successTwo: () => LocalizedString
+				/**
+				 * Обновление не удалось. Пожалуйста, попробуйте ещё раз.
+				 */
+				error: () => LocalizedString
+			}
+		}
 	}
 	checkout: {
 		/**
@@ -1989,6 +2441,44 @@ export type TranslationFunctions = {
 		 * * Оплата производится в рублях. Cумма по курсу сайта: ~ 
 		 */
 		footnote: () => LocalizedString
+		toast: {
+			onSubmit: {
+				/**
+				 * Ошибка оплаты. Проверьте данные карты.
+				 */
+				error: () => LocalizedString
+			}
+			fail: {
+				/**
+				 * Имитация ошибки: Карта отклонена
+				 */
+				error: () => LocalizedString
+			}
+			result: {
+				/**
+				 * Оплата прошла успешно!
+				 */
+				success: () => LocalizedString
+				/**
+				 * В оплате отказано: 
+				 */
+				error: () => LocalizedString
+			}
+			server: {
+				/**
+				 * Ошибка оплаты. Проверьте данные карты.
+				 */
+				errorOne: () => LocalizedString
+				/**
+				 * Ошибка подключения. Пожалуйста, попробуйте ещё раз.
+				 */
+				errorTwo: () => LocalizedString
+				/**
+				 * Не удалось пройти проверку 3D Secure
+				 */
+				errorThree: () => LocalizedString
+			}
+		}
 	}
 	bankCard: {
 		/**
@@ -2196,7 +2686,7 @@ export type TranslationFunctions = {
 		 */
 		email: () => LocalizedString
 		/**
-		 * Логин
+		 * Имя учётной записи
 		 */
 		username: () => LocalizedString
 		/**
@@ -2224,11 +2714,11 @@ export type TranslationFunctions = {
 		 */
 		street: () => LocalizedString
 		/**
-		 * квартира
+		 * дом
 		 */
 		house: () => LocalizedString
 		/**
-		 * дом
+		 * квартира
 		 */
 		apartment: () => LocalizedString
 		/**
@@ -2295,6 +2785,68 @@ export type TranslationFunctions = {
 		 * Информация отсутствует
 		 */
 		absentBirthday: () => LocalizedString
+		/**
+		 * Повторить заказ целиком
+		 */
+		repeatAll: () => LocalizedString
+		toast: {
+			moveToCart: {
+				/**
+				 * Переносим товары в корзину...
+				 */
+				loading: () => LocalizedString
+				/**
+				 * Товары успешно добавлены в корзину! 🛒
+				 */
+				success: () => LocalizedString
+				/**
+				 * Не удалось повторить заказ. Попробуйте вручную.
+				 */
+				error: () => LocalizedString
+			}
+			addToCart: {
+				/**
+				 * Добавляем товар
+				 */
+				loading: () => LocalizedString
+				/**
+				 * Товар '
+				 */
+				successOne: () => LocalizedString
+				/**
+				 * ' добавлен в корзину! 🛒
+				 */
+				successTwo: () => LocalizedString
+				/**
+				 * Ошибка при добавлении товара.
+				 */
+				error: () => LocalizedString
+			}
+			orderContainer: {
+				/**
+				 * Возникла неизвестная ошибка
+				 */
+				error: () => LocalizedString
+			}
+			wishlist: {
+				/**
+				 * Возникла неизвестная ошибка
+				 */
+				error: () => LocalizedString
+			}
+		}
+		/**
+		 * Купить снова
+		 */
+		buyAgain: () => LocalizedString
+		/**
+		 * В корзину
+		 */
+		toCart: () => LocalizedString
+		/**
+		 * ЗАКАЗ №: 
+		 */
+		orderID: () => LocalizedString
 		emailChange: {
 			/**
 			 * Подтвердить

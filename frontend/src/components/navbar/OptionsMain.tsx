@@ -8,8 +8,11 @@ import FilterDrawer from "@/components/filter/FilterDrawer.tsx";
 import { LayoutGrid } from "lucide-react";
 import { AppLink as Link } from "@/components/appLink/AppLink";
 import SettingsDrawer from "@/components/settings/SettingsDrawer.tsx";
+import { useI18nContext } from "@/i18n/i18n-react";
 
 const OptionsMain = () => {
+  const { LL } = useI18nContext();
+
   return (
     <div
       className="flex justify-start items-center gap-4
@@ -33,7 +36,8 @@ const OptionsMain = () => {
         </TooltipTrigger>
 
         <TooltipContent mainColorTooltip side="bottom">
-          <p>Каталог</p>
+          <p>{LL.navBar.catalog()}</p>
+          {/* <p>Каталог</p> */}
         </TooltipContent>
       </Tooltip>
 
@@ -44,7 +48,8 @@ const OptionsMain = () => {
           <SettingsDrawer />
         </TooltipTrigger>
         <TooltipContent mainColorTooltip side="bottom">
-          <p>Настройки</p>
+          <p>{LL.navBar.settings()}</p>
+          {/* <p>Настройки</p> */}
         </TooltipContent>
       </Tooltip>
 
@@ -55,7 +60,8 @@ const OptionsMain = () => {
           <FilterDrawer />
         </TooltipTrigger>
         <TooltipContent mainColorTooltip side="bottom">
-          <p>Фильтрация товара</p>
+          <p>{LL.navBar.productFiltering()}</p>
+          {/* <p>Фильтрация товара</p> */}
         </TooltipContent>
       </Tooltip>
     </div>

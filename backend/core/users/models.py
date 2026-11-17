@@ -103,6 +103,10 @@ class EmailChangeRequest(models.Model):
     def __str__(self):
         return f"Change to {self.new_email} for {self.user.email}"
 
+    class Meta:
+        verbose_name = "Запрос на замену email"
+        verbose_name_plural = "Запросы на замену email"
+
 
 @receiver(reset_password_token_created)
 def password_reset_token_created(reset_password_token, *args, **kwargs):
@@ -143,13 +147,23 @@ def password_reset_token_created(reset_password_token, *args, **kwargs):
     plain_message = strip_tags(html_message)
 
     msg = EmailMultiAlternatives(
-        subject="Request for resetting password for {title}".format(
-            title=reset_password_token.user.email
+        # subject="Request for resetting password for {title}".format(
+        #     title=reset_password_token.user.email
+        # ),
+        subject=(
+            "Request for resetting password for {title}".format(
+                title=reset_password_token.user.email
+            )
+            if lang == "en"
+            else "Запрос на смену пароля для {title}".format(
+                title=reset_password_token.user.email
+            )
         ),
         body=plain_message,
         # from_email="sender@example.com",
         from_email=settings.DEFAULT_FROM_EMAIL,
-        # Рекомендуется использовать этот параметр DEFAULT_FROM_EMAIL - это Company Name
+        # Рекомендуется использовать этот параметр DEFAULT_FROM_EMAIL
+        # - это Company Name
         to=[reset_password_token.user.email],
     )
 

@@ -14,8 +14,8 @@ class Emails(models.Model):
         return self.email
 
     class Meta:
-        verbose_name = "Сообщение"
-        verbose_name_plural = "Сообщения"
+        verbose_name = "Mailing"
+        verbose_name_plural = "Mailing"
         ordering = [
             "created_at",
         ]

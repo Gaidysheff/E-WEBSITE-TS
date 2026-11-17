@@ -130,11 +130,11 @@ class ProductAdmin(TranslationAdmin):
         count = queryset.update(is_available=Product.Status.OUT)
         self.message_user(request, f"Изменено {count} записей.", messages.WARNING)
 
-    @admin.display(description="Фото", ordering="name")
+    @admin.display(description="Изображение", ordering="name")
     def icon_image(self, item: Product):
         if item.image:
             return mark_safe(f"<img src='{item.image.url}' height=50>")
-        return "Без фото"
+        return "Без изображения"
 
 
 @admin.register(Category)
@@ -154,7 +154,7 @@ class CategoryAdmin(TranslationAdmin):
     def icon_image(self, item: Category):
         if item.image:
             return mark_safe(f"<img src='{item.image.url}' height=25>")
-        return "Без фото"
+        return "Без изображения"
 
 
 @admin.register(Review)
@@ -296,8 +296,8 @@ class OrderItemAdmin(admin.ModelAdmin):
 class CustomerAddressAdmin(TranslationAdmin):
     # class CustomerAddressAdmin(admin.ModelAdmin):
     list_display = [
-        "street",
         "get_customer_link",
+        "street",
         "house",
         "apartment",
         "city",
@@ -383,14 +383,19 @@ class DeliveryOptionAdmin(TranslationAdmin):
 
 
 @admin.register(Brand)
-class BrandAdmin(admin.ModelAdmin):
-    prepopulated_fields = {"slug": ("name",)}
+class BrandAdmin(TranslationAdmin):
+# class BrandAdmin(admin.ModelAdmin):
+    # prepopulated_fields = {"slug": ("name",)}
     list_display = [
-        "name",
+        # "name", 
+        "name_ru", 
+        "name_en",
         "slug",
     ]
     list_display_links = [
-        "name",
+        # "name",
+        "name_ru", 
+        "name_en",
     ]
 
 

@@ -7,6 +7,20 @@ const en: Translation = {
     reset: "Reset",
     failed: "Something went wrong. Please, try again",
   },
+  navBar: {
+    main: "to Home",
+    catalog: "Catalog",
+    settings: "Settings",
+    productFiltering: "Product filtering",
+    profile: "User's Profile",
+    logout: "Logout",
+    login: "Login",
+    signUp: "SignUp",
+    cart: "Cart",
+    language: "Language",
+    currency: "Currency",
+    theme: "Theme",
+  },
   auth: {
     headLogin: "E-Shop | Login",
     headRegister: "E-Shop | Register",
@@ -56,13 +70,32 @@ const en: Translation = {
     mustField: "This field is required",
     tooLong: "Your email is too long (RFC allows up to 254 characters)",
     socialAuthCallback: {
-      loadingTitle: "Authorization in the store via YandexID",
-      loadingMessage: "Please wait while we're setting up your profile.",
-      errorTitle: "Login error",
-      errorMessage:
-        "An error occurred while exchanging data with the authorization server.",
-      returnBtn: "Return to the Login page",
-      yandexBtn: "Log in via Yandex",
+      yandex: {
+        loadingTitle: "Authorization in the store via YandexID",
+        loadingMessage: "Please wait while we're setting up your profile.",
+        success: "Successful login via Yandex ID",
+        errorOne: "Authorization code not found",
+        errorTwo: "Unable to sign in via the social network",
+        errorTitle: "Login error",
+        errorMessage:
+          "An error occurred while exchanging data with the authorization server.",
+        returnBtn: "Return to the Login page",
+        yandexBtn: "Log in via Yandex",
+      },
+      vk: {
+        loadingTitle: "Authorization in the store via VK ID",
+        loadingMessage: "Please wait while we're linking ecosystem profiles...",
+        success: "Successful login via VK ID",
+        errorOne: "Authorization code not found",
+        errorTwo: "Unable to sign in via the social network",
+        errorTitle: "Login error",
+        errorMessage:
+          "An error occurred while exchanging data with the authorization server.",
+        returnBtn: "Return to the Login page",
+        vkBtn: "Log in via VK",
+        mrBtn: "Log in via MailRu",
+        okBtn: "Log in via OK",
+      },
     },
   },
 
@@ -130,6 +163,21 @@ const en: Translation = {
     reviewsNo: "Reviews",
     review: "Review",
     noReview: "Reviews (0) - there no reviews for the time being.",
+    toast: {
+      error: "All fields are required",
+      add: {
+        success: "Review added successfully!",
+        error: "Something went wrong",
+      },
+      update: {
+        success: "Review updated successfully!",
+        error: "Something went wrong",
+      },
+      review: {
+        warning: "Review deleted successfully!",
+        error: "Something went wrong",
+      },
+    },
   },
   filter: {
     catalog: "Catalog",
@@ -186,6 +234,18 @@ const en: Translation = {
     checklist: "Proceed with Checklist",
     updateCart: "Update Cart",
     updating: "Updating ...",
+    toast: {
+      delete: {
+        successOne: "Item - '",
+        successTwo: "' has been deleted",
+        error: "Something went wrong",
+      },
+      update: {
+        successOne: "Item - ",
+        successTwo: "'s quantity has been updated",
+        error: "Update failed. Please try again.",
+      },
+    },
   },
   checkout: {
     qrCode: "QR-code will be generated after clicking 'Pay'",
@@ -208,6 +268,23 @@ const en: Translation = {
     yandex: "Yandex Pay",
     footnote:
       "* Payments are processed in RUB. The amount in your currency: ~ ",
+    toast: {
+      onSubmit: {
+        error: "Payment Error. Check card details.",
+      },
+      fail: {
+        error: "Simulated error: Card declined",
+      },
+      result: {
+        success: "Payment successful!",
+        error: "Payment declined: ",
+      },
+      server: {
+        errorOne: "Payment Error. Check card details. ",
+        errorTwo: "Connection error. Please try again.",
+        errorThree: "3D Secure verification failed",
+      },
+    },
   },
   bankCard: {
     number: "Number",
@@ -295,6 +372,29 @@ const en: Translation = {
       "It looks like you haven't placed any orders yet. When you do, they'll appear here.",
     absentPhone: "Number is not specified",
     absentBirthday: "No information available",
+    repeatAll: "Repeat the entire order",
+    toast: {
+      moveToCart: {
+        loading: "Adding items to the cart...",
+        success: "Items successfully added to the cart! 🛒",
+        error: "Unable to repeat the order. Please try manually.",
+      },
+      addToCart: {
+        loading: "Adding item",
+        successOne: "Item '",
+        successTwo: "' added to cart! 🛒",
+        error: "Error adding product.",
+      },
+      orderContainer: {
+        error: "An unknown error occured",
+      },
+      wishlist: {
+        error: "An unknown error occured",
+      },
+    },
+    buyAgain: "Buy again",
+    toCart: "Add to cart",
+    orderID: "ORDER ID: ",
     emailChange: {
       btn: "Confirm",
       loading: "Sending you email ...",
@@ -388,6 +488,9 @@ const en: Translation = {
     unSubscribeErrorSubTittle: "Your subscription has not been cancelled.",
     unSubscribeErrorText: "The token is invalid or has expired.",
   },
+  // toast: {
+  //   OrderContainer,
+  // },
 };
 
 export default en;

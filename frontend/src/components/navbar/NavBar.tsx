@@ -13,6 +13,7 @@ import MobileNavbar from "./MobileNavbar";
 import OptionsAuth from "./OptionsAuth";
 import OptionsMain from "./OptionsMain";
 import OptionsSupport from "./OptionsSupport";
+import { useI18nContext } from "@/i18n/i18n-react";
 
 // import NavItems from "./NavItems";
 
@@ -27,6 +28,8 @@ import OptionsSupport from "./OptionsSupport";
 // import SearchButton from "./SearchButton";
 
 const NavBar = () => {
+  const { LL } = useI18nContext();
+
   // const [showSearchForm, setShowSearchForm] = useState(false);
 
   // const { theme } = useTheme();
@@ -91,7 +94,8 @@ const NavBar = () => {
                 </div>
               </TooltipTrigger>
               <TooltipContent mainColorTooltip side="bottom">
-                <p>на Главную</p>
+                <p>{LL.navBar.main()}</p>
+                {/* <p>на Главную</p> */}
               </TooltipContent>
             </Tooltip>
 

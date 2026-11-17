@@ -2,7 +2,10 @@ from django.conf import settings
 from django.db import models
 import random
 import string
+
 from transliterate import translit
+from django.core.exceptions import ValidationError
+from django.utils.text import slugify
 
 from colorfield.fields import ColorField
 
@@ -24,14 +27,14 @@ class Category(MyMemoryAutoTranslateMixin, models.Model):
     slug = models.SlugField(
         max_length=255, unique=True, db_index=True, verbose_name="Slug"
     )
-    image = models.FileField(upload_to="images_categories", blank=True, null=True)
+    image = models.FileField(upload_to="images_categories", blank=True, null=True, verbose_name="Файл изображения")
 
     def __str__(self):
         return self.name or f"Category #{self.id}"
 
     class Meta:
-        verbose_name = "Категория"
-        verbose_name_plural = "Категории"
+        verbose_name = "Категорию"
+        verbose_name_plural = "2.2 КАТЕГОРИИ"
         ordering = [
             "name",
         ]
@@ -52,21 +55,56 @@ class Category(MyMemoryAutoTranslateMixin, models.Model):
     #     super().save(*args, **kwargs)
 
 
-class Brand(models.Model):
-    name = models.CharField(max_length=255, unique=True, verbose_name="Название")
+class Brand(MyMemoryAutoTranslateMixin, models.Model):
+    name = models.CharField(
+        max_length=255, 
+        blank=True,
+        null=True, 
+        unique=True,
+        verbose_name="Название"
+        )
     slug = models.SlugField(
-        max_length=255, unique=True, db_index=True, verbose_name="URL"
+        max_length=255,
+        unique=True,  
+        blank=True, 
+        db_index=True,
+        verbose_name="Slug"
     )
 
     def __str__(self):
         return self.name or f"Brand #{self.id}"
 
     class Meta:
-        verbose_name = "Brand"
-        verbose_name_plural = "Brands"
+        verbose_name = "Бренд"
+        verbose_name_plural = "2.5 БРЕНДЫ"
         ordering = [
             "name",
         ]
+
+    def clean(self):
+        """Проверка перед сохранением: хотя бы одно поле названия должно быть заполнено"""
+        super().clean()
+        if not self.name_ru and not self.name_en:
+            raise ValidationError(
+                "Необходимо заполнить хотя бы одно поле: 'Название [ru]' или 'Название [en]'."
+            )
+
+
+    def save(self, *args, **kwargs):
+        # 1. Автоматическая транслитерация недостающего языка
+        if self.name_ru and not self.name_en:
+            self.name_en = translit(self.name_ru, "ru", reversed=True)
+        elif self.name_en and not self.name_ru:
+            self.name_ru = translit(self.name_en, "ru")
+
+        # 2. Автоматическая генерация слага, если он не задан вручную
+        if not self.slug:
+            # Берем за основу английское название 
+            # (оно уже гарантированно есть после шага 1)
+            base_name = self.name_en or translit(self.name_ru, "ru", reversed=True)
+            self.slug = slugify(base_name)
+
+        super().save(*args, **kwargs)
 
 
 class Color(MyMemoryAutoTranslateMixin, models.Model):
@@ -80,8 +118,8 @@ class Color(MyMemoryAutoTranslateMixin, models.Model):
         return self.name or f"Color #{self.id}"
 
     class Meta:
-        verbose_name = "Color"
-        verbose_name_plural = "Colors"
+        verbose_name = "Цвет"
+        verbose_name_plural = "2.6 ЦВЕТА"
         ordering = [
             "name",
         ]
@@ -116,9 +154,9 @@ class Product(MyMemoryAutoTranslateMixin, models.Model):
     QUADRATIC = "Q"
     TRIANGULAR = "T"
     SHAPE_CHOICES = {
-        CIRCULAR: "Circular",
-        QUADRATIC: "Quadratic",
-        TRIANGULAR: "Triangular",
+        CIRCULAR: "Круглая",
+        QUADRATIC: "Квадратная",
+        TRIANGULAR: "Треугольная",
     }
 
     class Status(models.IntegerChoices):
@@ -158,16 +196,17 @@ class Product(MyMemoryAutoTranslateMixin, models.Model):
     description = models.TextField(null=True, blank=True, verbose_name="Описание")
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Цена")
     image = models.ImageField(
-        upload_to="images_products/%Y/%m/%d/", blank=True, null=True
+        upload_to="images_products/%Y/%m/%d/", blank=True, null=True, verbose_name="Файл изображения"
     )
-    featured = models.BooleanField(default=False, verbose_name="Featured")
-    carousel = models.BooleanField(default=False, verbose_name="in Carousel")
+    featured = models.BooleanField(default=False, verbose_name="Рекомендуемый Товар")
+    carousel = models.BooleanField(default=False, verbose_name="добавить в Карусель")
     category = models.ForeignKey(
         Category,
         on_delete=models.SET_NULL,
         related_name="products",
         blank=True,
         null=True,
+        verbose_name="Категория",
     )
     gender = models.CharField(
         max_length=2, choices=GENDER_CHOICES, default=UNISEX, verbose_name="Пол"
@@ -191,7 +230,7 @@ class Product(MyMemoryAutoTranslateMixin, models.Model):
 
     class Meta:
         verbose_name = "Товар"
-        verbose_name_plural = "ТОВАРЫ"
+        verbose_name_plural = "2.1 ТОВАРЫ"
         ordering = [
             "name",
         ]
@@ -246,6 +285,10 @@ class Cart(models.Model):
     def __str__(self):
         return self.cart_code
 
+    class Meta:
+        verbose_name = "Корзина"
+        verbose_name_plural = "Корзины"
+
 
 class CartItem(models.Model):
     cart = models.ForeignKey(Cart, on_delete=models.CASCADE, related_name="cartitems")
@@ -259,6 +302,10 @@ class CartItem(models.Model):
     def __str__(self):
         return f"{self.quantity} x {self.product.name} in cart {self.cart.cart_code}"
 
+    class Meta:
+        verbose_name = "Товары в корзинах"
+        verbose_name_plural = "Товары в корзинах"
+
 
 class Review(MyMemoryAutoTranslateMixin, models.Model):
 
@@ -271,22 +318,25 @@ class Review(MyMemoryAutoTranslateMixin, models.Model):
     ]
 
     product = models.ForeignKey(
-        Product, on_delete=models.CASCADE, related_name="reviews"
+        Product, on_delete=models.CASCADE, related_name="reviews", verbose_name = "Товар"
     )
     user = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="reviews"
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="reviews", verbose_name = "Пользователь"
     )
-    rating = models.PositiveIntegerField(choices=RATING_CHOICES)
-    review = models.TextField()
-    created = models.DateTimeField(auto_now_add=True)
-    updated = models.DateTimeField(auto_now=True)
+    rating = models.PositiveIntegerField(choices=RATING_CHOICES, verbose_name = "Рейтинг")
+    review = models.TextField(verbose_name = "Отзыв")
+    created = models.DateTimeField(auto_now_add=True, verbose_name = "Создано")
+    updated = models.DateTimeField(auto_now=True, verbose_name = "Обновлено")
 
     def __str__(self):
-        return f"{self.user.username}'s review on {self.product.name}"
+        return f"Обзор пользователя: {self.user.username} на товар '{self.product.name}'"
+        # return f"{self.user.username}'s review on {self.product.name}"
 
     class Meta:
         unique_together = ["user", "product"]
         ordering = ["-created"]
+        verbose_name = "Отзыв"
+        verbose_name_plural = "Отзывы"
 
     translate_fields = ["review"]
 
@@ -300,6 +350,10 @@ class ProductRating(models.Model):
 
     def __str__(self):
         return f"{self.product.name} - {self.average_rating} ({self.total_reviews} reviews)"
+
+    class Meta:
+        verbose_name = "Рейтинг товара"
+        verbose_name_plural = "Рейтинги товаров"
 
 
 class Wishlist(models.Model):
@@ -317,6 +371,10 @@ class Wishlist(models.Model):
     def __str__(self):
         return f"{self.user.username} - {self.product.name}"
 
+    class Meta:
+        verbose_name = 'Список "Избранное"'
+        verbose_name_plural = 'Списки "Избранное"'
+
 
 class Order(models.Model):
     checkout_id = models.CharField(max_length=255, unique=True)
@@ -333,6 +391,10 @@ class Order(models.Model):
         return f"Order {self.checkout_id} - {self.status}"
         # return f"Order {self.stripe_checkout_id} - {self.status}"
 
+    class Meta:
+        verbose_name = "Заказ"
+        verbose_name_plural = "Заказы"
+
 
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, related_name="items", on_delete=models.CASCADE)
@@ -343,18 +405,30 @@ class OrderItem(models.Model):
         return f"Order {self.product.name} - {self.order.checkout_id}"
         # return f"Order {self.product.name} - {self.order.stripe_checkout_id}"
 
+    class Meta:
+        verbose_name = "Товары в заказе"
+        verbose_name_plural = "Товары в заказах"
+
 
 class CustomerAddress(MyMemoryAutoTranslateMixin, models.Model):
     customer = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="address"
     )
-    street = models.CharField(max_length=50, blank=True, null=True)
-    house = models.CharField(max_length=10, blank=True, null=True)
-    apartment = models.CharField(max_length=10, blank=True, null=True)
-    city = models.CharField(max_length=50, blank=True, null=True)
-    zip = models.CharField(max_length=6, blank=True, null=True)
-    region = models.CharField(max_length=50, blank=True, null=True)
-    state = models.CharField(max_length=50, default="Россия", blank=True, null=True)
+    street = models.CharField(
+        max_length=50, blank=True, null=True, verbose_name="Улицы"
+    )
+    house = models.CharField(max_length=10, blank=True, null=True, verbose_name="Дом")
+    apartment = models.CharField(
+        max_length=10, blank=True, null=True, verbose_name="Квартира"
+    )
+    city = models.CharField(max_length=50, blank=True, null=True, verbose_name="Город")
+    zip = models.CharField(max_length=6, blank=True, null=True, verbose_name="Индекс")
+    region = models.CharField(
+        max_length=50, blank=True, null=True, verbose_name="Регион"
+    )
+    state = models.CharField(
+        max_length=50, default="Россия", blank=True, null=True, verbose_name="Страна"
+    )
     # phone = models.CharField(max_length=13, blank=True, null=True)
 
     def __str__(self):
@@ -371,6 +445,10 @@ class CustomerAddress(MyMemoryAutoTranslateMixin, models.Model):
 
     # Перечисляем все поля через запятую — миксин переведет их за ОДИН пакетный запрос к API!
     translate_fields = ["city", "region", "state"]
+
+    class Meta:
+        verbose_name = "Адрес пользователя"
+        verbose_name_plural = "Адреса пользователей"
 
 
 class DeliveryOption(MyMemoryAutoTranslateMixin, models.Model):
@@ -392,7 +470,7 @@ class DeliveryOption(MyMemoryAutoTranslateMixin, models.Model):
 
     class Meta:
         verbose_name = "Вариант доставки"
-        verbose_name_plural = "Варианты доставки"
+        verbose_name_plural = "2.3 ДОСТАВКА"
         ordering = ["order"]
 
     def __str__(self):
@@ -418,11 +496,11 @@ class PricePresets(models.Model):
         null=True,
         verbose_name="Максимальная цена",
     )
-    order = models.PositiveIntegerField(default=0)
+    order = models.PositiveIntegerField(default=0, verbose_name="№ по порядку")
 
     class Meta:
         verbose_name = "Диапазоны цены"
-        verbose_name_plural = "Диапазоны цены"
+        verbose_name_plural = "2.4 ДИАПАЗОНЫ ЦЕН"
         ordering = ["order"]
 
     def __str__(self):
@@ -438,3 +516,7 @@ class CurrencyRate(models.Model):
 
     def __str__(self):
         return f"1 {self.code} = {self.rate} RUB (updated: {self.updated_at.strftime('%Y-%m-%d %H:%M')})"
+
+    class Meta:
+        verbose_name = "Курс валюты"
+        verbose_name_plural = "Курсы валют"

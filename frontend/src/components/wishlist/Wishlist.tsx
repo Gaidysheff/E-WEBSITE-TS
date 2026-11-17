@@ -21,7 +21,8 @@ const Wishlist = () => {
   } = useQuery(getWishListsOptions(email));
 
   if (error) {
-    toast.error("An unknown error occured", { autoClose: 3000 });
+    toast.error(LL.profile.toast.wishlist.error(), { autoClose: 3000 });
+    // toast.error("An unknown error occured", { autoClose: 3000 });
   }
 
   return (

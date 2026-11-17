@@ -29,7 +29,7 @@ class Post(MyMemoryAutoTranslateMixin, models.Model):
         max_length=255,
         unique=True,
         db_index=True,
-        verbose_name="URL",
+        verbose_name="Slug",
         help_text="slug назначится автоматически",
     )
     text = models.TextField(
@@ -52,8 +52,8 @@ class Post(MyMemoryAutoTranslateMixin, models.Model):
         return self.title or f"Пост #{self.id}"
 
     class Meta:
-        verbose_name = "Пост"
-        verbose_name_plural = "Посты"
+        verbose_name = "пост"
+        verbose_name_plural = "3.1 ПОСТЫ"
         ordering = ["-created_at", "title"]
 
     def preview(self):
@@ -166,14 +166,14 @@ class Post(MyMemoryAutoTranslateMixin, models.Model):
 class Category(MyMemoryAutoTranslateMixin, models.Model):
     # class Category(models.Model):
 
-    name = models.CharField(max_length=64, unique=True)
+    name = models.CharField(max_length=64, unique=True, verbose_name="Название")
     slug = models.SlugField(
-        max_length=255, unique=True, db_index=True, verbose_name="URL"
+        max_length=255, unique=True, db_index=True, verbose_name="Slug"
     )
 
     class Meta:
-        verbose_name = "Категория Поста"
-        verbose_name_plural = "Категории Постов"
+        verbose_name = "категорию поста"
+        verbose_name_plural = "3.2 КАТЕГОРИИ ПОСТОВ"
 
     def __str__(self):
         return self.name or f"Категория #{self.id}"
@@ -237,7 +237,7 @@ class Subscriber(models.Model):
     is_active = models.BooleanField(default=True, verbose_name="Активен")
 
     class Meta:
-        verbose_name = "Подписчик на новости"
+        verbose_name = "подписчика на новости"
         verbose_name_plural = "Подписчики на новости"
         ordering = ["-created_at"]
 

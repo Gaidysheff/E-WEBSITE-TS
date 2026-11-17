@@ -39,10 +39,12 @@ const ReviewCard = ({ review, user, product }: Props) => {
 
     try {
       await deleteReviewAction(formData);
-      toast.warning("Review deleted successfully!");
+      toast.warning(LL.productSection.toast.review.warning());
+      // toast.warning("Review deleted successfully!");
       await router.invalidate();
     } catch (error: any) {
-      toast.error("Something went wrong");
+      toast.error(LL.productSection.toast.review.error());
+      // toast.error("Something went wrong");
       throw error;
     }
   };
