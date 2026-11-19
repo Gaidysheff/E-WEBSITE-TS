@@ -4,6 +4,23 @@ import SearchSkeleton from "@/components/search/SearchSkeleton.tsx";
 import { createFileRoute } from "@tanstack/react-router";
 import { publicApi } from "@/api/api.ts";
 import { toast } from "react-toastify";
+import { useEffect } from "react";
+import { useI18nContext } from "@/i18n/i18n-react";
+
+// Выносим в отдельный компонент для чистоты и соблюдения правил хуков React
+const RouteErrorComponent = () => {
+  const { LL } = useI18nContext();
+
+  useEffect(() => {
+    // Безопасно достаем перевод с запасным текстом на случай сбоя самого i18n
+    const errorMessage = LL?.toast?.error
+      ? LL.toast.error()
+      : "Something went wrong";
+    toast.error(errorMessage);
+  }, [LL]);
+
+  return <Error />;
+};
 
 export const Route = createFileRoute("/_search/search")({
   validateSearch: (search) => {
@@ -31,9 +48,10 @@ export const Route = createFileRoute("/_search/search")({
 
   pendingComponent: () => <SearchSkeleton />,
 
-  errorComponent: () => {
-    toast.error("An unknown error occured");
-    return <Error />;
-  },
-  // errorComponent: ({ error }) => <div>Error - error.message</div>,
+  errorComponent: RouteErrorComponent,
+
+  // errorComponent: () => {
+  //   toast.error("Something went wrong");
+  //   return <Error />;
+  // },
 });

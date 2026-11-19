@@ -93,6 +93,8 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   const getPresetLabel = (minRub: number, maxRub: number | null): string => {
+    const isRu = locale === "ru"; // Ваша переменная текущего языка
+
     // Функция для красивого округления валютных значений
     const roundToNiceNumber = (amountInCurrency: number): number => {
       if (amountInCurrency <= 0) return 0;
@@ -112,7 +114,8 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({
     // 1. Обработка для базовой рублевой валюты (оставляем как есть, без копеек)
     if (currency === "RUB") {
       const minStr = Math.round(minRub).toLocaleString();
-      if (maxRub === null) return `от ${minStr} ₽`;
+      if (maxRub === null) return isRu ? `от ${minStr} ₽` : `from ${minStr} ₽`;
+      // return `от ${minStr} ₽`;
       return `${minStr} – ${Math.round(maxRub).toLocaleString()} ₽`;
     }
 
@@ -125,7 +128,6 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({
 
     // Оформляем красивый вывод с символом валюты в зависимости от языка сайта
     const symbol = currency === "USD" ? "$" : "€";
-    const isRu = locale === "ru"; // Ваша переменная текущего языка
 
     if (maxConverted === null) {
       return isRu

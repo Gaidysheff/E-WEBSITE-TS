@@ -11,6 +11,23 @@ import { publicApi } from "@/api/api.ts";
 import { createFileRoute } from "@tanstack/react-router";
 import { toast } from "react-toastify";
 import { type Category, type CategoryWithProducts } from "@/lib/types.ts";
+import { useEffect } from "react";
+import { useI18nContext } from "@/i18n/i18n-react";
+
+// Выносим в отдельный компонент для чистоты и соблюдения правил хуков React
+const RouteErrorComponent = () => {
+  const { LL } = useI18nContext();
+
+  useEffect(() => {
+    // Безопасно достаем перевод с запасным текстом на случай сбоя самого i18n
+    const errorMessage = LL?.toast?.error
+      ? LL.toast.error()
+      : "Something went wrong";
+    toast.error(errorMessage);
+  }, [LL]);
+
+  return <Error />;
+};
 
 export const Route = createFileRoute(
   "/$lang/_mainLayout/categories/$categoryId",
@@ -43,8 +60,10 @@ export const Route = createFileRoute(
 
   pendingComponent: () => <CategoryPageSkeleton />,
 
-  errorComponent: () => {
-    toast.error("Something went wrong");
-    return <Error404notFound />;
-  },
+  errorComponent: RouteErrorComponent,
+
+  // errorComponent: () => {
+  //   toast.error("Something went wrong");
+  //   return <Error404notFound />;
+  // },
 });

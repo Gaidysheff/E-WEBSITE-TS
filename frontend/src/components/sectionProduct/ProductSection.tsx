@@ -10,14 +10,14 @@ type Props = {
   title?: string;
   similar_products?: Product[];
   detailPage?: boolean;
-  loadingFromDetailPage?: boolean;
+  // loadingFromDetailPage?: boolean;
 };
 
 const ProductSection = ({
   title,
   similar_products,
   detailPage,
-  loadingFromDetailPage,
+  // loadingFromDetailPage,
 }: Props) => {
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -94,18 +94,15 @@ const ProductSection = ({
       <div className="container">
         <div className="mx-auto py-10">
           <h2 className="py-9 text-center text-xl font-bold text-primaryDark">
-            {isLoading || loadingFromDetailPage ? (
-              <Skeleton width={300} height={40} />
-            ) : (
-              `${title}`
-            )}
+            {/* {isLoading || loadingFromDetailPage ? ( */}
+            {isLoading ? <Skeleton width={300} height={40} /> : `${title}`}
           </h2>
 
           {/* Content */}
           <div className="flex-center flex-wrap gap-6 mb-20">
             {isLoading && <ProductCardSkeleton cards={10} />}
 
-            {loadingFromDetailPage && <ProductCardSkeleton cards={5} />}
+            {/* {loadingFromDetailPage && <ProductCardSkeleton cards={5} />} */}
 
             {products &&
               products.map((product) => (

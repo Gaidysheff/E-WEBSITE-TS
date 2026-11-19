@@ -4,6 +4,23 @@ import { type User } from "@/lib/types.ts";
 import { USERS_URL } from "@/api/endpoints";
 import Error from "@/components/error/Error";
 import privateApi from "@/api/api.ts";
+import { useI18nContext } from "@/i18n/i18n-react";
+import { useEffect } from "react";
+
+// Выносим в отдельный компонент для чистоты и соблюдения правил хуков React
+const RouteErrorComponent = () => {
+  const { LL } = useI18nContext();
+
+  useEffect(() => {
+    // Безопасно достаем перевод с запасным текстом на случай сбоя самого i18n
+    const errorMessage = LL?.toast?.error
+      ? LL.toast.error()
+      : "Something went wrong";
+    toast.error(errorMessage);
+  }, [LL]);
+
+  return <Error />;
+};
 
 export const Route = createFileRoute(
   "/$lang/_mainLayout/_authenticated/users_tanstack",
@@ -22,10 +39,14 @@ export const Route = createFileRoute(
 
   pendingComponent: () => <p>Loading data...</p>,
 
-  errorComponent: () => {
-    toast.error("Something went wrong");
-    return <Error />;
-  },
+  errorComponent: RouteErrorComponent,
+
+  // errorComponent: () => {
+  //   const { LL } = useI18nContext();
+  //   toast.error(LL.toast.error());
+  //   // toast.error("Something went wrong");
+  //   return <Error />;
+  // },
 });
 
 // export function UsersPage() {

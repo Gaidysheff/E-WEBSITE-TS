@@ -15,7 +15,7 @@ interface Props {
 }
 
 const IndividualOrder = ({ order }: Props) => {
-  const { LL } = useI18nContext();
+  const { LL, locale } = useI18nContext();
 
   const orderItems = order.items;
 
@@ -86,7 +86,7 @@ const IndividualOrder = ({ order }: Props) => {
           <ShoppingCart className="size-4" />
         </Button>
         <small className="text-primaryDark text-xs sm:text-sm">
-          {timeAgo(order.created_at)}
+          {timeAgo(order.created_at, locale)}
         </small>
       </div>
 

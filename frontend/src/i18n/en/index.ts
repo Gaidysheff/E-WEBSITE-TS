@@ -324,11 +324,12 @@ const en: Translation = {
     savingAddress: "Saving Address...",
     updateAddress: "Update Address",
     saveAddress: "Save Address",
-    street_too_short: "Name must be at least 3 characters.",
-    city_too_short: "Name must be at least 2 characters.",
-    state_too_short: "Name must be at least 2 characters.",
+    streetTooShort: "Name must be at least 3 characters.",
+    fieldRequired: "This field is required.",
+    cityTooShort: "Name must be at least 2 characters.",
+    stateTooShort: "Name must be at least 2 characters.",
     zipDigitsOnly: "must be 6 digits only",
-    invalid_phone: "Phone number must contain only digits.",
+    invalidPhone: "Phone number must contain only digits.",
     saveError: "An unexpected error occurred while saving",
   },
   profile: {
@@ -488,9 +489,9 @@ const en: Translation = {
     unSubscribeErrorSubTittle: "Your subscription has not been cancelled.",
     unSubscribeErrorText: "The token is invalid or has expired.",
   },
-  // toast: {
-  //   OrderContainer,
-  // },
+  toast: {
+    error: "Something went wrong",
+  },
 };
 
 export default en;

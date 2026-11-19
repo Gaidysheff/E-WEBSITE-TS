@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import ProductSection from "@/components/sectionProduct/ProductSection";
+// import ProductSection from "@/components/sectionProduct/ProductSection";
 
 import { toast } from "react-toastify";
 import Error from "@/components/error/Error.tsx";
@@ -11,6 +11,34 @@ import CustomerReviewsSkeleton from "@/components/productDetail/CustomerReviewsS
 import { type ProductInDetails } from "@/lib/types.ts";
 import { PRODUCT_DETAIL_PAGE_URL } from "@/api/endpoints.ts";
 import { publicApi } from "@/api/api.ts";
+import { useI18nContext } from "@/i18n/i18n-react";
+import { useEffect } from "react";
+import ProductSectionSkeleton from "@/components/sectionProduct/ProductSectionSkeleton";
+
+const ProductDetailPending = () => (
+  <>
+    <ProductInfoSkeleton />
+    <CustomerReviewsSkeleton />
+    <ReviewCardContainerSkeleton />
+    <ProductSectionSkeleton cards={5} />
+    {/* <ProductSection detailPage loadingFromDetailPage={true} /> */}
+  </>
+);
+
+// Выносим в отдельный компонент для чистоты и соблюдения правил хуков React
+const RouteErrorComponent = () => {
+  const { LL } = useI18nContext();
+
+  useEffect(() => {
+    // Безопасно достаем перевод с запасным текстом на случай сбоя самого i18n
+    const errorMessage = LL?.toast?.error
+      ? LL.toast.error()
+      : "Something went wrong";
+    toast.error(errorMessage);
+  }, [LL]);
+
+  return <Error />;
+};
 
 export const Route = createFileRoute(
   "/$lang/_mainLayout/products/$productSlug",
@@ -30,22 +58,21 @@ export const Route = createFileRoute(
     }
   },
 
-  pendingComponent: () => (
-    <>
-      <ProductInfoSkeleton />
-      <CustomerReviewsSkeleton />
-      <ReviewCardContainerSkeleton />
-      <ProductSection
-        // title=""
-        // similar_products={[]}
-        detailPage
-        loadingFromDetailPage={true}
-      />
-    </>
-  ),
+  pendingComponent: ProductDetailPending,
 
-  errorComponent: () => {
-    toast.error("Something went wrong");
-    return <Error />;
-  },
+  // pendingComponent: () => (
+  //   <>
+  //     <ProductInfoSkeleton />
+  //     <CustomerReviewsSkeleton />
+  //     <ReviewCardContainerSkeleton />
+  //     <ProductSection detailPage loadingFromDetailPage={true} />
+  //   </>
+  // ),
+
+  errorComponent: RouteErrorComponent,
+
+  // errorComponent: () => {
+  //   toast.error("Something went wrong");
+  //   return <Error />;
+  // },
 });

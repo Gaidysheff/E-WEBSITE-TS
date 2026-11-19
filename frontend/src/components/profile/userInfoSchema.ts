@@ -15,7 +15,7 @@ export const userInfoSchema = z.object({
   // lastName: z.string().min(2, "___"),
   // phone: z.string(),
   phone: z.string(),
-  // phone: z.string().regex(/^\+?[1-9]\d{1,10}$/, "address.invalid_phone"),
+  // phone: z.string().regex(/^\+?[1-9]\d{1,10}$/, "address.invalidPhone"),
   // Пока простая проверка телефона
 });
 

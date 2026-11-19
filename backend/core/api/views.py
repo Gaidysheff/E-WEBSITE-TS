@@ -693,7 +693,7 @@ def existing_user(request, email):
 @api_view(["GET"])
 def get_orders(request):
     email = request.query_params.get("email")
-    orders = Order.objects.filter(customer_email=email)
+    orders = Order.objects.filter(customer_email=email).order_by("-created_at")
     serializer = OrderSerializer(orders, many=True)
     return Response(serializer.data)
 

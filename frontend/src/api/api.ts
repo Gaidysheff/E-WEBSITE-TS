@@ -21,7 +21,7 @@ publicApi.interceptors.request.use((config) => {
 // 2. Для приватных запросов (С авторизацией)
 const privateApi = axios.create({
   baseURL: env.VITE_API_URL,
-  timeout: 5000,
+  timeout: 15000, // Увеличиваем с 5000 до 15000 мс (15 секунд)
   withCredentials: true, // Передает куки сессии (sessionid) на бэкенд автоматически
   xsrfCookieName: "csrftoken", // Автоматически берет CSRF из куки
   xsrfHeaderName: "X-CSRFToken", // И вставляет в заголовок

@@ -329,11 +329,12 @@ const ru: BaseTranslation = {
     savingAddress: "Сохраняем адрес...",
     updateAddress: "Обновить адрес",
     saveAddress: "Сохранить адрес",
-    street_too_short: "Название должно состоять минимум из 3 букв.",
-    city_too_short: "Название должно состоять минимум из 2 букв.",
+    streetTooShort: "Название должно состоять минимум из 3 букв.",
+    fieldRequired: "Поле обязательно к заполнению",
+    cityTooShort: "Название должно состоять минимум из 2 букв.",
     zipDigitsOnly: "6 цифр",
-    state_too_short: "Название должно состоять минимум из 2 букв.",
-    invalid_phone: "Номер должен содержать только цифры.",
+    stateTooShort: "Название должно состоять минимум из 2 букв.",
+    invalidPhone: "Номер должен содержать только цифры.",
     saveError: "Возникла непредвиденная ошибка при сохранении",
   },
   profile: {
@@ -494,6 +495,9 @@ const ru: BaseTranslation = {
     unSubscribeErrorTittle: "Ошибка!",
     unSubscribeErrorSubTittle: "Ваша подписка не отменена.",
     unSubscribeErrorText: "Токен недействителен или срок его действия истёк.",
+  },
+  toast: {
+    error: "Что-то пошло не так",
   },
 };
 

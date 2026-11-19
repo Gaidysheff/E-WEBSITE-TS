@@ -1062,11 +1062,15 @@ type RootTranslation = {
 		/**
 		 * Н​а​з​в​а​н​и​е​ ​д​о​л​ж​н​о​ ​с​о​с​т​о​я​т​ь​ ​м​и​н​и​м​у​м​ ​и​з​ ​3​ ​б​у​к​в​.
 		 */
-		street_too_short: string
+		streetTooShort: string
+		/**
+		 * П​о​л​е​ ​о​б​я​з​а​т​е​л​ь​н​о​ ​к​ ​з​а​п​о​л​н​е​н​и​ю
+		 */
+		fieldRequired: string
 		/**
 		 * Н​а​з​в​а​н​и​е​ ​д​о​л​ж​н​о​ ​с​о​с​т​о​я​т​ь​ ​м​и​н​и​м​у​м​ ​и​з​ ​2​ ​б​у​к​в​.
 		 */
-		city_too_short: string
+		cityTooShort: string
 		/**
 		 * 6​ ​ц​и​ф​р
 		 */
@@ -1074,11 +1078,11 @@ type RootTranslation = {
 		/**
 		 * Н​а​з​в​а​н​и​е​ ​д​о​л​ж​н​о​ ​с​о​с​т​о​я​т​ь​ ​м​и​н​и​м​у​м​ ​и​з​ ​2​ ​б​у​к​в​.
 		 */
-		state_too_short: string
+		stateTooShort: string
 		/**
 		 * Н​о​м​е​р​ ​д​о​л​ж​е​н​ ​с​о​д​е​р​ж​а​т​ь​ ​т​о​л​ь​к​о​ ​ц​и​ф​р​ы​.
 		 */
-		invalid_phone: string
+		invalidPhone: string
 		/**
 		 * В​о​з​н​и​к​л​а​ ​н​е​п​р​е​д​в​и​д​е​н​н​а​я​ ​о​ш​и​б​к​а​ ​п​р​и​ ​с​о​х​р​а​н​е​н​и​и
 		 */
@@ -1572,6 +1576,12 @@ type RootTranslation = {
 		 * Т​о​к​е​н​ ​н​е​д​е​й​с​т​в​и​т​е​л​е​н​ ​и​л​и​ ​с​р​о​к​ ​е​г​о​ ​д​е​й​с​т​в​и​я​ ​и​с​т​ё​к​.
 		 */
 		unSubscribeErrorText: string
+	}
+	toast: {
+		/**
+		 * Ч​т​о​-​т​о​ ​п​о​ш​л​о​ ​н​е​ ​т​а​к
+		 */
+		error: string
 	}
 }
 
@@ -2622,11 +2632,15 @@ export type TranslationFunctions = {
 		/**
 		 * Название должно состоять минимум из 3 букв.
 		 */
-		street_too_short: () => LocalizedString
+		streetTooShort: () => LocalizedString
+		/**
+		 * Поле обязательно к заполнению
+		 */
+		fieldRequired: () => LocalizedString
 		/**
 		 * Название должно состоять минимум из 2 букв.
 		 */
-		city_too_short: () => LocalizedString
+		cityTooShort: () => LocalizedString
 		/**
 		 * 6 цифр
 		 */
@@ -2634,11 +2648,11 @@ export type TranslationFunctions = {
 		/**
 		 * Название должно состоять минимум из 2 букв.
 		 */
-		state_too_short: () => LocalizedString
+		stateTooShort: () => LocalizedString
 		/**
 		 * Номер должен содержать только цифры.
 		 */
-		invalid_phone: () => LocalizedString
+		invalidPhone: () => LocalizedString
 		/**
 		 * Возникла непредвиденная ошибка при сохранении
 		 */
@@ -3131,6 +3145,12 @@ export type TranslationFunctions = {
 		 * Токен недействителен или срок его действия истёк.
 		 */
 		unSubscribeErrorText: () => LocalizedString
+	}
+	toast: {
+		/**
+		 * Что-то пошло не так
+		 */
+		error: () => LocalizedString
 	}
 }
 

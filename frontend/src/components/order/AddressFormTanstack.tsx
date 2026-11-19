@@ -186,6 +186,7 @@ const AddressFormTanstack = ({ address, setIsModalOpen }: Props) => {
         toast.success(LL.address.addressSaved()); // Используем перевод
         // toast.success(t.addressSaved); // Используем перевод
       } catch (err) {
+        // console.error("ДЕТАЛИ ОШИБКИ СОХРАНЕНИЯ АДРЕСА:", err);
         toast.error(LL.address.saveError());
         // toast.error(e.saveError);
       } finally {
