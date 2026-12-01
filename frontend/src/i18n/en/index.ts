@@ -163,6 +163,8 @@ const en: Translation = {
     reviewsNo: "Reviews",
     review: "Review",
     noReview: "Reviews (0) - there no reviews for the time being.",
+    notAvailable: "Not available",
+    beingExpected: "We expect it soon",
     toast: {
       error: "All fields are required",
       add: {
@@ -269,6 +271,10 @@ const en: Translation = {
     footnote:
       "* Payments are processed in RUB. The amount in your currency: ~ ",
     toast: {
+      preSubmit: {
+        error:
+          "Payment module failed to load. Please disable ad blockers and refresh the page.",
+      },
       onSubmit: {
         error: "Payment Error. Check card details.",
       },
@@ -304,7 +310,7 @@ const en: Translation = {
     validCVCMin: "CVC must be 3 digits",
     devInfo1:
       "To make a SUCCESSFUL test payment, enter your the following card number:",
-    devInfo2: "4242 4242 4242 4242",
+    devInfo2: "4242 4242 4242 4242 or 5555 5555 5555 4444",
     devInfo3: "For an UNSUCCESSFUL test payment - any number.",
     devInfo4: "For a successful test payment, the date must be NOT STALE.",
   },

@@ -8,6 +8,8 @@ import { type ProductInDetails } from "@/lib/types.ts";
 import { createLazyFileRoute, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { BASE_URL } from "@/api/api.ts";
+import productDetailQueryOptions from "@/api/queryOptions/getProductQueries";
+import { useSuspenseQuery } from "@tanstack/react-query";
 
 interface LoaderData {
   product: ProductInDetails;
@@ -20,7 +22,13 @@ export const Route = createLazyFileRoute(
 });
 
 function IndividualProductComponent() {
-  const { product } = Route.useLoaderData() as LoaderData;
+  // const { product } = Route.useLoaderData() as LoaderData;
+
+  const { productSlug } = Route.useParams();
+  // Мгновенно достаем данные из кэша по ключу
+  const { data: product } = useSuspenseQuery(
+    productDetailQueryOptions(productSlug),
+  );
 
   const { LL } = useI18nContext();
 

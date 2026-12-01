@@ -4,7 +4,7 @@ import * as React from "react";
 
 import {
   Outlet,
-  createRootRoute,
+  // createRootRoute,
   useLocation,
   useParams,
   useNavigate,
@@ -24,8 +24,15 @@ import { toast } from "react-toastify";
 import { type Locales } from "@/i18n/i18n-types"; // Импортируем ваш автогенерируемый тип языков
 import { useI18nContext } from "@/i18n/i18n-react";
 import { useTheme } from "@/store/ThemeContext";
+import { createRootRouteWithContext } from "@tanstack/react-router";
+import type { QueryClient } from "@tanstack/react-query";
 
-export const Route = createRootRoute({
+export interface RouterContext {
+  queryClient: QueryClient;
+}
+
+// export const Route = createRootRoute({
+export const Route = createRootRouteWithContext<RouterContext>()({
   component: RootComponent,
 });
 

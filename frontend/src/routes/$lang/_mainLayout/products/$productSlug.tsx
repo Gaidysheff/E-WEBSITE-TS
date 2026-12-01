@@ -15,6 +15,8 @@ import { useI18nContext } from "@/i18n/i18n-react";
 import { useEffect } from "react";
 import ProductSectionSkeleton from "@/components/sectionProduct/ProductSectionSkeleton";
 
+import productDetailQueryOptions from "@/api/queryOptions/getProductQueries";
+
 const ProductDetailPending = () => (
   <>
     <ProductInfoSkeleton />
@@ -43,20 +45,23 @@ const RouteErrorComponent = () => {
 export const Route = createFileRoute(
   "/$lang/_mainLayout/products/$productSlug",
 )({
-  loader: async ({ params: { productSlug } }) => {
-    // ---------- Loading Delay ----------
-    // await new Promise((resolve) => setTimeout(resolve, 5000));
-    try {
-      const response = await publicApi.get<ProductInDetails>(
-        `${PRODUCT_DETAIL_PAGE_URL}${productSlug}`,
-      );
-      return {
-        product: response.data,
-      };
-    } catch (error) {
-      throw error;
-    }
-  },
+  // loader: async ({ params: { productSlug } }) => {
+  //   // ---------- Loading Delay ----------
+  //   // await new Promise((resolve) => setTimeout(resolve, 5000));
+  //   try {
+  //     const response = await publicApi.get<ProductInDetails>(
+  //       `${PRODUCT_DETAIL_PAGE_URL}${productSlug}`,
+  //     );
+  //     return {
+  //       product: response.data,
+  //     };
+  //   } catch (error) {
+  //     throw error;
+  //   }
+  // },
+
+  loader: ({ context: { queryClient }, params: { productSlug } }) =>
+    queryClient.ensureQueryData(productDetailQueryOptions(productSlug)),
 
   pendingComponent: ProductDetailPending,
 

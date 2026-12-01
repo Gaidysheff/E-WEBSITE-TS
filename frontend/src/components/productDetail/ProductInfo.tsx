@@ -1,12 +1,11 @@
 import { BASE_URL } from "@/api/api";
 import Button from "@/components/uiComponents/Button";
 import WishlistTooltip from "@/components/uiComponents/WishlistTooltip.tsx";
+import { useI18nContext } from "@/i18n/i18n-react";
 import { type Product } from "@/lib/types.ts";
 import { useCart } from "@/store/CartContext.tsx";
 import { useEffect, useState } from "react";
-import { useI18nContext } from "@/i18n/i18n-react";
 
-// import { NumericFormat } from "react-number-format";
 import { useCurrency } from "@/store/CurrencyContext";
 
 import {
@@ -15,6 +14,7 @@ import {
   isProductInWishlistAction,
   wishlistAddAndDeleteAction,
 } from "@/api/actions.ts";
+import ModalProductViewer from "@/components/uiComponents/ModalProductViewer";
 import { useUser } from "@/store/UserContext.tsx";
 import { useParams } from "@tanstack/react-router";
 import { toast } from "react-toastify";
@@ -168,24 +168,51 @@ const ProductInfo = ({ product, isAuthorized }: Props) => {
                       z-50 drop-shadow-[2px_2px_1px_rgba(255,255,255,.9)]
                       text-base sm:text-xl md:text-base lg:text-xl"
             >
-              Нет в наличии
+              {LL.productSection.notAvailable()}
+              {/* Нет в наличии */}
             </span>
             <span
               className="font-semibold italic text-myMainColor/70
                       z-50 drop-shadow-[2px_2px_1px_rgba(255,255,255,.9)]
                       text-sm sm:text-xl md:text-base lg:text-xl"
             >
-              Ожидаем в ближайшее время
+              {LL.productSection.beingExpected()}
+              {/* Ожидаем в ближайшее время */}
             </span>
           </div>
         )}
-        <img
+        {/* <img
           src={`${BASE_URL}${product.image}`}
-          alt="product image"
+          alt={product.name}
           className="w-full sm:w-[75%] md:w-full object-cover rounded-lg mx-auto"
-        />
-      </div>
+        /> */}
 
+        {/* =======================  Кастомная лупа ====================== */}
+        {/* ------------------- Вариант № 1 на странице------------------- */}
+        {/* <ImageMagnifier
+          src={`${BASE_URL}${product.image}`}
+          alt={product.name}
+          zoomLevel={3.0}
+          className="w-full h-[500px] rounded-lg"
+        /> */}
+        {/* ------------ Вариант № 2 в модальном окне (BEST) ------------ */}
+        <ModalProductViewer
+          src={`${BASE_URL}${product.image}`}
+          alt={product.name}
+          zoomLevel={4.0}
+        />
+        {/* ------------- Вариант № 3 на отдельной странице ------------- */}
+        {/* <Link to={`image`} target="blank">
+          <img
+            src={`${BASE_URL}${product.image}`}
+            alt={product.name}
+            className="w-full sm:w-[75%] md:w-full
+            object-cover rounded-lg mx-auto"
+          />
+        </Link> */}
+
+        {/* ============================================================== */}
+      </div>
       {/* Product Info */}
       <div className="md:col-span-5 w-full max-md:mt-10">
         <div className="flex flex-col gap-3">
@@ -257,6 +284,31 @@ const ProductInfo = ({ product, isAuthorized }: Props) => {
           )}
         </div>
       </div>
+      {/* <ReactImageMagnify
+        {...{
+          smallImage: {
+            alt: `${product.name}`,
+            isFluidWidth: true,
+            src: `${BASE_URL}${product.image}`,
+          },
+          largeImage: {
+            src: `${BASE_URL}${product.image}`,
+            width: 1200,
+            height: 1800,
+          },
+          // Принудительно задаем позицию окна справа и поднимаем поверх всех элементов
+          enlargedImagePosition: "beside",
+          enlargedImageContainerDimensions: {
+            width: "120%",
+            height: "100%",
+          },
+          enlargedImageContainerStyle: {
+            zIndex: 9999,
+            backgroundColor: "#ffffff",
+            boxShadow: "0 10px 25px rgba(0,0,0,0.15)",
+          },
+        }}
+      /> */}
     </div>
   );
 };

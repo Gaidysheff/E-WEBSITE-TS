@@ -31,6 +31,7 @@ import { Route as LangMainLayoutFilterProductsRouteImport } from './routes/$lang
 import { Route as LangMainLayoutAuthenticatedUsers_tanstackRouteImport } from './routes/$lang/_mainLayout/_authenticated/users_tanstack'
 import { Route as LangAuthVerify_email_resetTokenRouteImport } from './routes/$lang/_auth/verify_email_reset/$token'
 import { Route as LangAuthPasswordResetTokenRouteImport } from './routes/$lang/_auth/password-reset/$token'
+import { Route as LangMainLayoutProductsProductSlugImageRouteImport } from './routes/$lang/_mainLayout/products/$productSlug_/image'
 
 const TestTestLazyRouteImport = createFileRoute('/_test/test')()
 const LangPaymentResultFailedLazyRouteImport = createFileRoute(
@@ -292,6 +293,12 @@ const LangMainLayoutAuthenticatedCloudPaymentPaymentLazyRoute =
       (d) => d.Route,
     ),
   )
+const LangMainLayoutProductsProductSlugImageRoute =
+  LangMainLayoutProductsProductSlugImageRouteImport.update({
+    id: '/products/$productSlug_/image',
+    path: '/products/$productSlug/image',
+    getParentRoute: () => LangMainLayoutRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -317,6 +324,7 @@ export interface FileRoutesByFullPath {
   '/$lang/checkout': typeof LangMainLayoutAuthenticatedCheckoutLazyRoute
   '/$lang/profile': typeof LangMainLayoutAuthenticatedProfileLazyRoute
   '/$lang/users': typeof LangMainLayoutAuthenticatedUsersLazyRoute
+  '/$lang/products/$productSlug/image': typeof LangMainLayoutProductsProductSlugImageRoute
   '/$lang/payment': typeof LangMainLayoutAuthenticatedCloudPaymentPaymentLazyRoute
   '/$lang/cart/$cartcode': typeof LangMainLayoutAuthenticatedCartCartcodeLazyRoute
   '/$lang/news/unsubscribe/$token': typeof LangMainLayoutNewsUnsubscribeTokenLazyRoute
@@ -346,6 +354,7 @@ export interface FileRoutesByTo {
   '/$lang/checkout': typeof LangMainLayoutAuthenticatedCheckoutLazyRoute
   '/$lang/profile': typeof LangMainLayoutAuthenticatedProfileLazyRoute
   '/$lang/users': typeof LangMainLayoutAuthenticatedUsersLazyRoute
+  '/$lang/products/$productSlug/image': typeof LangMainLayoutProductsProductSlugImageRoute
   '/$lang/payment': typeof LangMainLayoutAuthenticatedCloudPaymentPaymentLazyRoute
   '/$lang/cart/$cartcode': typeof LangMainLayoutAuthenticatedCartCartcodeLazyRoute
   '/$lang/news/unsubscribe/$token': typeof LangMainLayoutNewsUnsubscribeTokenLazyRoute
@@ -379,6 +388,7 @@ export interface FileRoutesById {
   '/$lang/_mainLayout/_authenticated/checkout': typeof LangMainLayoutAuthenticatedCheckoutLazyRoute
   '/$lang/_mainLayout/_authenticated/profile': typeof LangMainLayoutAuthenticatedProfileLazyRoute
   '/$lang/_mainLayout/_authenticated/users': typeof LangMainLayoutAuthenticatedUsersLazyRoute
+  '/$lang/_mainLayout/products/$productSlug_/image': typeof LangMainLayoutProductsProductSlugImageRoute
   '/$lang/_mainLayout/_authenticated/_CloudPayment/payment': typeof LangMainLayoutAuthenticatedCloudPaymentPaymentLazyRoute
   '/$lang/_mainLayout/_authenticated/cart/$cartcode': typeof LangMainLayoutAuthenticatedCartCartcodeLazyRoute
   '/$lang/_mainLayout/news/unsubscribe/$token': typeof LangMainLayoutNewsUnsubscribeTokenLazyRoute
@@ -411,6 +421,7 @@ export interface FileRouteTypes {
     | '/$lang/checkout'
     | '/$lang/profile'
     | '/$lang/users'
+    | '/$lang/products/$productSlug/image'
     | '/$lang/payment'
     | '/$lang/cart/$cartcode'
     | '/$lang/news/unsubscribe/$token'
@@ -440,6 +451,7 @@ export interface FileRouteTypes {
     | '/$lang/checkout'
     | '/$lang/profile'
     | '/$lang/users'
+    | '/$lang/products/$productSlug/image'
     | '/$lang/payment'
     | '/$lang/cart/$cartcode'
     | '/$lang/news/unsubscribe/$token'
@@ -472,6 +484,7 @@ export interface FileRouteTypes {
     | '/$lang/_mainLayout/_authenticated/checkout'
     | '/$lang/_mainLayout/_authenticated/profile'
     | '/$lang/_mainLayout/_authenticated/users'
+    | '/$lang/_mainLayout/products/$productSlug_/image'
     | '/$lang/_mainLayout/_authenticated/_CloudPayment/payment'
     | '/$lang/_mainLayout/_authenticated/cart/$cartcode'
     | '/$lang/_mainLayout/news/unsubscribe/$token'
@@ -698,6 +711,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangMainLayoutAuthenticatedCloudPaymentPaymentLazyRouteImport
       parentRoute: typeof LangMainLayoutAuthenticatedRoute
     }
+    '/$lang/_mainLayout/products/$productSlug_/image': {
+      id: '/$lang/_mainLayout/products/$productSlug_/image'
+      path: '/products/$productSlug/image'
+      fullPath: '/$lang/products/$productSlug/image'
+      preLoaderRoute: typeof LangMainLayoutProductsProductSlugImageRouteImport
+      parentRoute: typeof LangMainLayoutRoute
+    }
   }
 }
 
@@ -742,6 +762,7 @@ interface LangMainLayoutRouteChildren {
   LangMainLayoutNewsNewsSlugRoute: typeof LangMainLayoutNewsNewsSlugRoute
   LangMainLayoutNewsNewsIndexRoute: typeof LangMainLayoutNewsNewsIndexRoute
   LangMainLayoutProductsProductSlugRoute: typeof LangMainLayoutProductsProductSlugRoute
+  LangMainLayoutProductsProductSlugImageRoute: typeof LangMainLayoutProductsProductSlugImageRoute
   LangMainLayoutNewsUnsubscribeTokenLazyRoute: typeof LangMainLayoutNewsUnsubscribeTokenLazyRoute
   LangMainLayoutNewsVerify_subscriptionTokenLazyRoute: typeof LangMainLayoutNewsVerify_subscriptionTokenLazyRoute
 }
@@ -757,6 +778,8 @@ const LangMainLayoutRouteChildren: LangMainLayoutRouteChildren = {
   LangMainLayoutNewsNewsIndexRoute: LangMainLayoutNewsNewsIndexRoute,
   LangMainLayoutProductsProductSlugRoute:
     LangMainLayoutProductsProductSlugRoute,
+  LangMainLayoutProductsProductSlugImageRoute:
+    LangMainLayoutProductsProductSlugImageRoute,
   LangMainLayoutNewsUnsubscribeTokenLazyRoute:
     LangMainLayoutNewsUnsubscribeTokenLazyRoute,
   LangMainLayoutNewsVerify_subscriptionTokenLazyRoute:

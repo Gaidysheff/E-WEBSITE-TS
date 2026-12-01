@@ -134,7 +134,7 @@ function CheckoutPage() {
           // "Payment Error. Check card details.",
         );
 
-        // console.error("Caught in onSubmit:", err);
+        console.error("Caught in onSubmit:", err);
         // Ошибка здесь вернет кнопку в обычное состояние
       }
       // 2. После завершения async функции isSubmitting вернется в false
@@ -235,6 +235,17 @@ function CheckoutPage() {
     }
 
     // ================== Код от CloudPayments =============================
+    // Проверка наличия объекта window.cp перед созданием экземпляра Checkout
+    const cpGlobal = (window as any).cp;
+
+    if (!cpGlobal || !cpGlobal.Checkout) {
+      toast.error(LL.checkout.toast.preSubmit.error());
+      // toast.error(
+      //   "Платежный модуль не загрузился. Отключите блокировщик рекламы и обновите страницу.",
+      // );
+      return;
+    }
+
     const checkout = new cp.Checkout({
       publicId: "test_api_000000000000000001",
     });

@@ -1,20 +1,19 @@
 import { RouterProvider, createRouter } from "@tanstack/react-router";
 
 import Error404notFound from "@/components/error/Error404notFound.tsx";
+import { QueryClient } from "@tanstack/react-query";
 import { routeTree } from "./routeTree.gen";
 
-// Регистрируем типы
-// declare module "@tanstack/react-router" {
-//   interface Register {
-//     router: typeof router;
-//   }
-// }
+// import { useQueryClient } from "@tanstack/react-query";
 
-// const auth = { isAuthenticated: !!localStorage.getItem("Token") };
-// Логика проверки авторизации (наличие токена)
+const queryClient = new QueryClient();
+// const queryClient = useQueryClient();
 
 const router = createRouter({
   routeTree,
+  context: {
+    queryClient, // Передаем клиент во все loader'ы приложения
+  },
   scrollRestoration: true, // Включает автоматическое управление прокруткой
   // context: { auth },
   defaultNotFoundComponent: () => {
