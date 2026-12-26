@@ -1,0 +1,61 @@
+# ==================== ENVIRONMENTS ====================
+.env
+.env.*
+!.env.example
+*.local
+
+# ==================== PYTHON & DJANGO ====================
+# Виртуальные окружения
+venv/
+.venv/
+env/
+ENV/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+
+# Локальная база данных и медиа-файлы пользователей
+db.sqlite3
+db.sqlite3-journal
+# media/
+# media/*
+# !media/images_users/
+# media/images_users/*
+# !media/images_users/default-user.jpg
+
+# Логи и временные файлы отладки (Beget / Passenger)
+*.log
+error_wsgi.txt
+error_mail.txt
+tmp/
+local_settings.py
+
+# ==================== NODE.JS, REACT & VITE ====================
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+
+# Кэш TanStack Router (автогенерируемое дерево роутов, если не коммитите его)
+# Раскомментируйте строку ниже, если routeTree.gen.ts генерируется при сборке:
+# routeTree.gen.ts
+.tanstack/
+
+# Логи пакетных менеджеров
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==================== IDE & OS ====================
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
