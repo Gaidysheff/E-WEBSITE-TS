@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- <link rel="icon" type="image/svg+xml" href="/EugeneCat_Logo.ico" /> -->
+
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+    <!-- <link rel="shortcut icon" href="/favicon.ico" /> -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="This website has been developed for you easy and quick online shopping. Enjoy it!"
+      data-rh="true"
+    />
+    <title>E-Shop</title>
+    <script src="https://checkout.cloudpayments.ru/checkout.js"></script>
+
+    <!-- Подключаем официальный современный SDK VK ID 2.0 -->
+    <!-- <script src="https://unpkg.com/@vkid/sdk@<3.0.0/dist-sdk/umd/index.js"></script> -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script type="text/javascript">
+      // Перед загрузкой Jivo проверяем, есть ли ID авторизованного пользователя
+      const userId = localStorage.getItem("user_id");
+      // Записывайте его туда при успешном логине
+
+      if (userId) {
+        window.jivo_config = {
+          userToken: userId, // Jivo жестко привяжет диалог к ID из вашей БД Django
+        };
+      }
+    </script>
+    <script src="//code.jivo.ru/widget/JkLYoJ9dgD" async></script>
+    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="./node_modules/mixitup/dist/mixitup.min.js"></script>
+    <script src="./src/components/mixitup/myJquery.js"></script> -->
+  </body>
+</html>
