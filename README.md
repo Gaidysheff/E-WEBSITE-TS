@@ -150,6 +150,15 @@ pnpm dev
 
 ---
 
-## 📄 Лицензия
+### 👤 Автор
+
+Developed with ❤️ by **Gaidysheff**
+GitHub Profile
+
+---
+
+### 📄 Лицензия
 
 Проект распространяется под лицензией MIT.
+
+Licensed under the MIT License.

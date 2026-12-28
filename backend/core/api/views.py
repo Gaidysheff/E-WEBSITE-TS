@@ -541,8 +541,8 @@ def create_checkout_session(request):
                 for item in cart.cartitems.all()
             ],
             mode="payment",
-            success_url=f"{BASE_URL_FRONTEND}success",
-            cancel_url=f"{BASE_URL_FRONTEND}failed",
+            success_url=f"{BASE_URL_FRONTEND}/success",
+            cancel_url=f"{BASE_URL_FRONTEND}/failed",
             # success_url="https://e-website-ts.vercel.app/success",
             # cancel_url="https://e-website-ts.vercel.app/failed",
             metadata={"cart_code": cart_code},

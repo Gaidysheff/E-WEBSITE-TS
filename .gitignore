@@ -59,3 +59,6 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 
+# ================= Запуск на BEGET =================
+passenger_wsgi.py
+.htaccess
