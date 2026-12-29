@@ -622,6 +622,14 @@ type RootTranslation = {
 		 */
 		colors: string
 		/**
+		 * Н​а​л​и​ч​и​е​ ​т​о​в​а​р​а
+		 */
+		availabilityTitle: string
+		/**
+		 * п​о​к​а​з​а​т​ь​ ​т​о​л​ь​к​о​ ​т​о​в​а​р​ы​ ​в​ ​н​а​л​и​ч​и​и
+		 */
+		availabilityLabel: string
+		/**
 		 * Ц​е​н​а
 		 */
 		price: string
@@ -687,6 +695,10 @@ type RootTranslation = {
 		 * Р​е​й​т​и​н​г​:​ ​п​о​ ​у​б​ы​в​а​н​и​ю
 		 */
 		rating: string
+		/**
+		 * С​н​а​ч​а​л​а​ ​"​В​ ​н​а​л​и​ч​и​и​"
+		 */
+		availability: string
 	}
 	pageBreak: {
 		/**
@@ -2206,6 +2218,14 @@ export type TranslationFunctions = {
 		 */
 		colors: () => LocalizedString
 		/**
+		 * Наличие товара
+		 */
+		availabilityTitle: () => LocalizedString
+		/**
+		 * показать только товары в наличии
+		 */
+		availabilityLabel: () => LocalizedString
+		/**
 		 * Цена
 		 */
 		price: () => LocalizedString
@@ -2271,6 +2291,10 @@ export type TranslationFunctions = {
 		 * Рейтинг: по убыванию
 		 */
 		rating: () => LocalizedString
+		/**
+		 * Сначала "В наличии"
+		 */
+		availability: () => LocalizedString
 	}
 	pageBreak: {
 		/**

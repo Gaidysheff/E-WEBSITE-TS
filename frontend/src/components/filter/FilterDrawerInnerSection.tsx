@@ -14,6 +14,7 @@ import { useSearch } from "@tanstack/react-router";
 import { type ProductUrlQuery } from "@/lib/types.ts";
 import SkeletonFilters from "./SkeletonFilters.tsx";
 import { useI18nContext } from "@/i18n/i18n-react";
+import Availability from "./filters/Availability";
 
 interface Props {
   handleShapeChange: (value: string) => void;
@@ -22,6 +23,7 @@ interface Props {
   handleColorChange: (value: number[]) => void;
   handleSearchChange: (value: string) => void;
   handleRatingChange: (rating: number | undefined) => void;
+  handleAvailabilityChange: (value: boolean) => void;
   currentShape: string | undefined;
   currentBrands: string | undefined; // Строка из URL: "4,6" - 1 бренд или несколько в 1 строке
   currentColors: string | undefined; // Из URL: "1,3,5"
@@ -37,6 +39,7 @@ const FilterDrawerInnerSection = ({
   handlePriceChange,
   handleColorChange,
   handleRatingChange,
+  handleAvailabilityChange,
   currentShape,
   currentBrands,
   currentColors,
@@ -80,7 +83,6 @@ const FilterDrawerInnerSection = ({
         handleBrandChange={handleBrandChange}
       />
       <Separator className="h-[1px] my-5" />
-
       <Price
         maxLimit={maxLimit}
         minPrice={metadata?.min_price}
@@ -88,25 +90,23 @@ const FilterDrawerInnerSection = ({
         handlePriceChange={handlePriceChange}
         presets={metadata?.price_presets}
       />
-
       <Separator className="h-[1px] my-5" />
-
       <Color
         options={metadata?.colors}
         currentColors={currentColors}
         handleColorChange={handleColorChange}
       />
-
       <Separator className="h-[1px] my-5" />
 
+      <Availability handleAvailabilityChange={handleAvailabilityChange} />
+
+      <Separator className="h-[1px] my-5" />
       <RatingFilter
         currentRating={currentRating}
         handleRatingChange={handleRatingChange}
         stats={data?.rating_stats}
       />
-
       <Separator className="h-[1px] my-5" />
-
       <Searching
         currentSearch={currentSearch}
         handleSearchChange={handleSearchChange}

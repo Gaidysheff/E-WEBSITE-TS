@@ -23,6 +23,7 @@ const filteringOptions = (options: ProductUrlQuery) => {
     page_size: pageSize,
     ordering,
     rating,
+    in_stock: inStock,
   } = options;
 
   return queryOptions({
@@ -39,6 +40,7 @@ const filteringOptions = (options: ProductUrlQuery) => {
         pageSize,
         ordering,
         rating,
+        inStock,
       },
       lang,
     ],
@@ -57,6 +59,7 @@ const filteringOptions = (options: ProductUrlQuery) => {
         pageSize,
         ordering,
         rating,
+        inStock,
       }),
 
     placeholderData: keepPreviousData,
@@ -80,6 +83,7 @@ const fetchProducts = async (options: ProductSearch) => {
         page_size: options.pageSize || undefined,
         ordering: options.ordering || undefined,
         rating: options.rating || undefined,
+        in_stock: options.inStock || undefined,
       },
     });
     // console.log("🚀 ~ fetchProducts ~ response:", response);

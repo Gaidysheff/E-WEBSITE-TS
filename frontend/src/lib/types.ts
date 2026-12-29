@@ -105,6 +105,7 @@ export type ProductSearch = {
   pageSize: number;
   ordering: string;
   rating: number;
+  inStock: boolean;
 };
 
 export type ProductUrlQuery = {
@@ -119,6 +120,7 @@ export type ProductUrlQuery = {
   ordering: string;
   rating: number;
   isCatalog: boolean;
+  in_stock: boolean;
 };
 
 export type RatingStats = {

@@ -54,6 +54,10 @@ const SortSelector = () => {
           {LL.sorting.rating()}
           {/* Рейтинг: по убыванию */}
         </SelectItem>
+        <SelectItem value="availability">
+          {LL.sorting.availability()}
+          {/* Сначала "В наличии" */}
+        </SelectItem>
       </SelectContent>
     </Select>
   );

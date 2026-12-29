@@ -195,6 +195,8 @@ const ru: BaseTranslation = {
     subtitle: "Выберите критерии, необходимые для поиска определенных товаров.",
     brands: "Бренды",
     colors: "Цвета",
+    availabilityTitle: "Наличие товара",
+    availabilityLabel: "показать только товары в наличии",
     price: "Цена",
     showLess: "Показать меньше",
     showMore: "Показать больше",
@@ -213,6 +215,7 @@ const ru: BaseTranslation = {
     priceDown: "Цена: по убыванию",
     alphabet: "Алфавит: А-Я",
     rating: "Рейтинг: по убыванию",
+    availability: 'Сначала "В наличии"',
   },
   pageBreak: {
     perPage: "Кол-во единиц на странице",

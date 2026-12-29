@@ -1,7 +1,9 @@
 import { BASE_URL } from "@/api/api";
 import Button from "@/components/uiComponents/Button";
 import WishlistTooltip from "@/components/uiComponents/WishlistTooltip.tsx";
+
 import { useI18nContext } from "@/i18n/i18n-react";
+
 import { type Product } from "@/lib/types.ts";
 import { useCart } from "@/store/CartContext.tsx";
 import { useEffect, useState } from "react";

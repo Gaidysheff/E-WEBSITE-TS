@@ -132,8 +132,8 @@ def product_filtering(request):
     min_p = request.query_params.get("min_price")
     max_p = request.query_params.get("max_price")
     color_query = request.query_params.get("color")
-
     rating_query = request.query_params.get("rating")
+    in_stock = request.query_params.get("in_stock")
 
     # Получаем параметр сортировки:
     # например, "price_asc", "price_desc", "name_asc", "rating_desc"
@@ -184,6 +184,9 @@ def product_filtering(request):
         # gte = Greater Than or Equal (>=)
         products = products.filter(rating__average_rating__gte=int(rating_query))
 
+    if in_stock == "true":
+        products = products.filter(is_available=True)
+
     if ordering == "price_asc":
         products = products.order_by("price")
     elif ordering == "price_desc":
@@ -196,6 +199,12 @@ def product_filtering(request):
         # Сортировка по связанной модели ProductRating
         # Знак минус перед rating__average_rating означает "по убыванию"
         products = products.order_by("-rating__average_rating")
+    elif ordering == "availability":
+        # В Django True > False, поэтому '-is_available' поднимет товары
+        # в наличии наверх,
+        # а вторым аргументом '-created_at' отсортирует их по новизне
+        products = products.order_by("-is_available", "-id")
+        # products = products.order_by("-is_available", "-created_at")
     else:
         products = products.order_by("-id")
 

@@ -190,6 +190,8 @@ const en: Translation = {
     subtitle: "Select the criteria needed for finding certain products.",
     brands: "Brands",
     colors: "Colors",
+    availabilityTitle: "Availability",
+    availabilityLabel: "show in-stock items only",
     price: "Price",
     showLess: "Show less",
     showMore: "Show more",
@@ -208,6 +210,7 @@ const en: Translation = {
     priceDown: "Price: descending",
     alphabet: "Alphabet: A-Z",
     rating: "Rating: descending",
+    availability: '"In stock" first',
   },
   pageBreak: {
     perPage: "Units per page",

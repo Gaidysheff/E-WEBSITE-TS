@@ -4,7 +4,7 @@ markdown
 
 Современная e-commerce платформа с раздельной архитектурой (**Django REST Framework** + **React / TypeScript**), поддержкой двух языков (`RU` / `EN`), мультивалютным отображением цен по курсу ЦБ РФ, OAuth-авторизацией через соцсети и интерактивным одностраничным оформлением заказа.
 
-🔗 **Демо-версия:** [eshop.gaidysheff.ru](https://gaidysheff.ru)
+🔗 **Демо-версия:** [eshop.gaidysheff.ru](https://eshop.gaidysheff.ru)
 
 ---
 

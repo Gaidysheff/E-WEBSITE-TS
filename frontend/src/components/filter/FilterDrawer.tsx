@@ -96,6 +96,18 @@ const FilterDrawer = () => {
     });
   };
 
+  const handleAvailabilityChange = (inStock: boolean) => {
+    navigate({
+      to: ".",
+      // to: "/products",
+      search: (prev: any) => ({
+        ...prev,
+        in_stock: inStock,
+      }),
+      replace: true,
+    });
+  };
+
   const handleSearchChange = (search: string) => {
     navigate({
       to: ".",
@@ -151,6 +163,7 @@ const FilterDrawer = () => {
               handlePriceChange={handlePriceChange}
               handleColorChange={handleColorChange}
               handleSearchChange={handleSearchChange}
+              handleAvailabilityChange={handleAvailabilityChange}
               currentShape={searchParams.shape}
               currentBrands={searchParams.brand}
               currentColors={searchParams.color}

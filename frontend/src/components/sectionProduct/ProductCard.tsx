@@ -1,5 +1,6 @@
 import { type Product } from "@/lib/types.ts";
 import { BASE_URL } from "@/api/api";
+import { useI18nContext } from "@/i18n/i18n-react";
 
 // import { NumericFormat } from "react-number-format";
 
@@ -12,6 +13,8 @@ type Props = {
 };
 
 const ProductCard = ({ product }: Props) => {
+  const { LL } = useI18nContext();
+
   const { formatPrice } = useCurrency();
 
   return (
@@ -34,14 +37,16 @@ const ProductCard = ({ product }: Props) => {
                       z-50 drop-shadow-[2px_2px_1px_rgba(255,255,255,.9)]
                       text-base sm:text-xl md:text-base lg:text-xl"
             >
-              Нет в наличии
+              {LL.productSection.notAvailable()}
+              {/* Нет в наличии */}
             </span>
             <span
               className="font-semibold italic text-myMainColor/70
                       z-50 drop-shadow-[2px_2px_1px_rgba(255,255,255,.9)]
                       text-sm sm:text-xl md:text-base lg:text-xl"
             >
-              Ожидаем в ближайшее время
+              {LL.productSection.beingExpected()}
+              {/* Ожидаем в ближайшее время */}
             </span>
           </div>
         )}
